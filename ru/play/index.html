@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru" data-shift="day">
+<head>
+<meta charset="utf-8"><base href="/play/"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Игры в браузере | Shift Worker Dev Lab</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/ru/play/"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/play/"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/play/"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/play/"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/play/"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/play/"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/play/"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/play/"><!--/alt-->
+<meta name="description" content="Три игры от Shift Worker Dev Lab, которые идут прямо в браузере, без установки">
+<link rel="icon" href="../img/banjang-icon.png"><link rel="apple-touch-icon" href="../img/banjang-touch.png"><link rel="stylesheet" href="../style.css">
+<style>
+.gate{padding-bottom:60px}.gate h1{font-size:clamp(2.2rem,6vw,4rem);margin-top:26px;letter-spacing:-.055em}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.games article{background:var(--panel);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;align-items:flex-start;max-width:none}
+.games img{width:84px;border-radius:19px}.games h2{font-size:1.4em;margin-top:16px}.games p{margin-top:10px}.games small{color:var(--soft);display:block;margin:12px 0 18px;font-size:.88em;line-height:1.6}
+.games .btn{margin-top:auto;width:100%}
+.note{margin-top:30px;padding-left:1.2em;max-width:44em}.note li+li{margin-top:6px}.src{font-size:.88em;margin-top:30px;max-width:52em;color:var(--soft)}
+#stage{position:fixed;inset:0;background:#0f1830;display:none;flex-direction:column;align-items:center;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#stage.on{display:flex}#bar{width:min(100%,480px);display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 6px;flex:none}
+#out{color:#fff;font-size:15px;text-decoration:none;padding:10px}#name{color:#b9c7e4;font-size:14px;padding:10px}
+#frame{flex:1;min-height:0;width:min(100%,480px);max-height:1040px;position:relative;background:#14244b;overflow:hidden}
+#canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:30px;background:#14244b;color:#fff}
+#load[hidden]{display:none}#load img{width:96px;border-radius:22px}#load .bar{width:min(260px,100%);background:#2a3b69}
+@media(min-width:1000px){#stage{justify-content:center}}
+@media(max-width:999px){.games{grid-template-columns:1fr}.games article{display:grid;grid-template-columns:auto 1fr;gap:0 20px}.games img{grid-row:1/3}.games h2{margin-top:0}.games small,.games .btn{grid-column:1/3}}
+@media(max-width:699px){.games img{width:68px;grid-row:1;border-radius:16px}.games h2{align-self:center}.games p{grid-column:1/3}}
+</style>
+</head>
+<body>
+<div class="wrap gate" id="gate">
+  <div class="top"><a class="name" href="/ru/">Сменная лаборатория</a><nav aria-label="Меню"><a href="/ru/#made">Приложения и игры</a><a href="/ru/ai.html">Работа с ИИ</a><a href="/ru/play/" aria-current="page">Игры</a><a href="/ru/map/">3D-карта</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a><!--lang--><details class="lang"><summary>Русский</summary><div><a href="/play/" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/play/" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/play/" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/play/" data-lang="ru" lang="ru" hreflang="ru" aria-current=true>Русский</a><a href="/zh/play/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/play/" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></nav></div>
+  <h1>Игры в браузере</h1>
+  <p class="lead">Здесь можно сразу сыграть в три мои последние игры, ничего не устанавливая. Это тестовые версии, они ещё дорабатываются.</p>
+  <div class="games">
+    <article><img src="../img/rugs-icon.webp" width="136" height="136" alt=""><h2>Rugs Then Dark</h2><p>Малыш спит. Проложите тихий путь из ковриков, выключите свет и выйдите по памяти.</p><small>216 уровней. На английском и корейском.</small><a class="btn" href="/ru/play/#rugs">Начать</a></article>
+    <article><img src="../img/tidy-icon.webp" width="136" height="136" alt=""><h2>Головоломка «Уборка в комнате»</h2><p>Логическая головоломка: читайте подсказки и ставьте зонт, цветок в горшке, часы и другие вещи на свои места.</p><small>10 уровней и тренировка. Название ещё выбираю. Только на корейском.</small><a class="btn" href="/ru/play/#tidy">Начать</a></article>
+    <article><img src="../img/play-icon.webp" width="136" height="136" alt=""><h2>Seed Playground</h2><p>Двенадцать коротких игр в одном саду: башня, ритм, тухо (корейское метание стрел в кувшин) и другие.</p><small>Функция друзей есть только в приложении. Только на корейском.</small><a class="btn" href="/ru/play/#garden">Начать</a></article>
+  </div>
+  <ul class="note"><li>В первый раз загружается 11–17 МБ. Файлы остаются на устройстве и используются снова.</li><li>Прогресс хранится только в этом браузере. При очистке данных браузера он может удалиться.</li><li>Звук появляется после первого касания. Если на iPhone нет звука, выключите бесшумный режим.</li></ul>
+  <p class="src">Сделано на Godot Engine (<a href="license/godot-license.txt">Полный текст лицензии MIT</a>, <a href="license/godot-copyright.txt">сведения о других входящих программах</a>). Шрифты: Noto Sans KR (<a href="license/noto-sans-kr-ofl.txt">© Adobe, SIL OFL 1.1</a>) и Galmuri (<a href="license/galmuri-ofl.txt">© Lee Minseo, SIL OFL 1.1</a>), оставлены только нужные символы.</p>
+</div>
+<div id="stage"><div id="bar"><a id="out" href="/ru/play/">‹ Все игры</a><span id="name"></span></div><div id="frame"><canvas id="canvas" tabindex="0">Этот браузер не может открыть игру.</canvas>
+  <div id="load"><img id="pic" alt=""><p id="msg" role="status"></p><div class="bar" id="pbar"><i></i></div><button class="btn" id="again" type="button" hidden>Загрузить снова</button></div></div></div>
+<script src="games.js"></script><script src="g/index.js"></script>
+<script type="module">
+import "../site.js";
+const G = window.GAMES, $ = (q) => document.querySelector(q), msg = $("#msg"), KEY = "play-1", cv = $("#canvas"), IDS = ["rugs", "tidy", "garden"];
+const store = "caches" in window ? caches : null, mb = (n) => (n / 1e6).toFixed(0);
+const size = () => { const r = $("#frame").getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * k), h = Math.round(r.height * k); if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; } };
+// 저장하는 곳을 게임마다 따로 둔다. 한곳에 두면 두 게임을 함께 열었을 때 기록이 서로 지워진다(persistentPaths).
+let busy = false;
+// 받은 파일은 판 번호가 같으면 다시 받지 않는다. 옛 판은 지운다.
+async function take(file, i, step) {
+  const url = `g/${file}?v=${i.v}`; let c = null; try { c = await store.open(KEY); } catch {}
+  const hit = await c?.match(url); if (hit) { const b = await hit.blob(); if (b.size === i.size) { step(i.size); return b; } }
+  const r = await fetch(url); if (!r.ok) throw new Error("net");
+  const parts = [], rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); step(value.length); }
+  const b = new Blob(parts); if (b.size !== i.size) throw new Error("net");
+  try { for (const k of await c.keys()) if (new URL(k.url).pathname.endsWith("/" + file)) await c.delete(k); await c.put(url, new Response(b)); } catch {} return b;
+}
+async function play(id) {
+  if (busy) return; busy = true;
+  const card = $(`[href$="#${id}"]`).closest("article"), title = card.querySelector("h2").textContent;
+  $("#name").textContent = title; $("#pic").src = card.querySelector("img").src; $("#again").hidden = true; $("#load").hidden = false; $("#pbar").hidden = false;
+  $("#stage").classList.add("on"); document.body.style.overflow = "hidden"; size();
+  try {
+    if (!("DecompressionStream" in window) || Engine.getMissingFeatures({ threads: false }).length) { msg.textContent = "Этот браузер не может открыть карту. Обновите его и попробуйте снова."; $("#pbar").hidden = true; return; }
+    const all = G.engine.size + G[id].size; let got = 0;
+    const step = (n) => { got += n; $("#pbar i").style.width = got / all * 100 + "%"; msg.textContent = `Загрузка: ${mb(got)} МБ / ${mb(all)} МБ`; };
+    const [wasm, pck] = await Promise.all([take("index.wasm.gz", G.engine, step), take(id + ".pck.gz", G[id], step)]);
+    msg.textContent = "Игра открывается."; await new Promise((r) => setTimeout(r, 60));
+    const files = { "g/index.wasm": [wasm, "application/wasm"], [`g/${id}.pck`]: [pck, "application/octet-stream"] }, real = window.fetch;
+    window.fetch = (u, o) => { const p = String(u.url ?? u).split("?")[0], f = Object.keys(files).find((k) => p.endsWith(k)); if (!f) return real(u, o); return Promise.resolve(new Response(files[f][0].stream().pipeThrough(new DecompressionStream("gzip")), { headers: { "Content-Type": files[f][1] } })); };
+    const lang = document.documentElement.lang === "ko" ? "ko" : "en";
+    await new Engine({ executable: "g/index", mainPack: `g/${id}.pck`, canvas: cv, canvasResizePolicy: 0, focusCanvas: true, args: ["--language", lang], persistentPaths: ["/userfs/godot/app_userdata/" + G[id].name], fileSizes: { "g/index.wasm": G.engine.raw, [`g/${id}.pck`]: G[id].raw } }).startGame();
+    window.fetch = real; new ResizeObserver(size).observe($("#frame")); size();
+    $("#load").hidden = true; $("#gate").hidden = true; document.body.dataset.ready = id;
+  } catch (e) {
+    console.error(e); $("#pbar").hidden = true; $("#again").hidden = false; busy = false;
+    msg.textContent = e.message === "net" || e instanceof TypeError ? "Загрузка прервалась. Проверьте интернет и нажмите кнопку ещё раз." : "Не удалось открыть игру. Попробуйте ещё раз.";
+  }
+}
+$("#again").onclick = () => location.reload();
+const go = () => { const id = location.hash.slice(1); if (IDS.includes(id)) play(id); else if (busy) location.reload(); };
+addEventListener("hashchange", go); go();
+</script>
+</body></html>

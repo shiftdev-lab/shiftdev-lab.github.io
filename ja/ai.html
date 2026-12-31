@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja" data-shift="day">
+<head>
+<meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIでアプリを作る方法 | 交代勤務開発室</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/ja/ai.html"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/ai.html"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/ai.html"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/ai.html"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/ai.html"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/ai.html"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/ai.html"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/ai.html"><!--/alt-->
+<meta name="description" content="プログラミングを知らない交代勤務者が、アプリの公開までに効果を感じたAIの使い方と、コピーして使える依頼文">
+<link rel="icon" href="img/banjang-icon.png"><link rel="apple-touch-icon" href="img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="交代勤務開発室"><meta name="application-name" content="交代勤務開発室"><link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="wrap"><div class="top"><a class="name" href="/ja/">交代勤務開発室</a>
+  <nav aria-label="メニュー"><a href="/ja/#made">アプリとゲーム</a><a href="/ja/ai.html" aria-current="page">AIの使い方</a><a href="/ja/play/">ゲームで遊ぶ</a><a href="/ja/map/">3Dマップ</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a><!--lang--><details class="lang"><summary>日本語</summary><div><a href="/ai.html" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/ai.html" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/ai.html" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/ai.html" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/ai.html" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/ai.html" data-lang="ja" lang="ja" hreflang="ja" aria-current=true>日本語</a></div></details><!--/lang--></nav></div></div>
+<div class="tape" aria-hidden="true"></div>
+<div class="wrap guidehead"><h1>AIでアプリを作る方法</h1>
+<p class="lead">私はプログラミングを学んだことがありません。AIのコーディングツール（Claude Code）に普通の言葉で頼み、できたものを使ってみて、直すところを伝えながら作ります。Shift AlarmをApp Storeに出すまでに効果があった方法を、作った順にまとめました。</p></div>
+<div class="wrap guide">
+<aside><nav aria-label="目次"><a href="/ja/ai.html#plan">企画書を頼み、質問してもらう</a><a href="/ja/ai.html#risk">一番心配なことから小さく試す</a><a href="/ja/ai.html#fail">「こうなったら失敗」を先に書く</a><a href="/ja/ai.html#review">確認は新しい会話に任せる</a><a href="/ja/ai.html#unsure">わからなければ、入れずに聞いてもらう</a><a href="/ja/ai.html#proof">「できました」には根拠を聞く</a><a href="/ja/ai.html#cost">かかったお金</a></nav></aside>
+<main>
+<article id="plan"><h2>企画書を頼み、質問してもらう</h2>
+<p>最初から「アプリを作って」とは言わず、企画書を頼みました。AIはすぐに書かず、六つ質問しました。誰が使うのか、勤務表をどう入れるのか、無料と有料をどう分けるのか。私の答えはどれも一行でした。企画書は40分ほどでできました。</p>
+<p>このとき、作らないものも決めました。勤務をほかの人と共有する機能は、サーバーとアカウントが必要なので最初の版から外しました。</p>
+<div class="ask"><h3>こう頼んでみてください</h3><blockquote>[作りたいアプリ]を作りたいです。すぐに作らず、先に企画書を書いてください。
+書く前に、必ず知っておくべきことを一つずつ質問してください。
+最初の版から外したほうがよい機能と、その理由も書いてください。</blockquote><button class="plain" type="button" data-copy>依頼文をコピー</button></div>
+<p><a href="https://www.youtube.com/watch?v=TD4mzThW3Ss">動画（韓国語）：AIにアプリの企画書を頼んだら、まず質問されました</a></p></article>
+
+<article id="risk"><h2>一番心配なことから小さく試す</h2>
+<p>企画書がよくても、iPhoneが実際に鳴らなければ意味がありません。そこで、ボタンがいくつかあるだけのテストアプリから作りました。アプリを閉じても鳴るか、何個まで設定できるか、それだけを見ました。アラームは2,297個まで入りました。</p>
+<p>Appleの開発者登録（韓国では年12万9千ウォン）は、このテストに通ってから申し込みました。無料のAppleアカウントでも、自分のiPhoneにはアプリを入れて試せます。</p>
+<div class="ask"><h3>こう頼んでみてください</h3><blockquote>この企画で、うまくいかなければすべてが無駄になることを一つだけ選んでください。
+それだけを確かめて捨てる、とても小さなテストアプリを作ってください。
+何が見えたら合格なのかも、先に書いてください。</blockquote><button class="plain" type="button" data-copy>依頼文をコピー</button></div>
+<p><a href="https://www.youtube.com/watch?v=2l_6No3zOxI">動画（韓国語）：iPhoneのアラームは何個まで？2,297個入れてみました</a></p></article>
+
+<article id="fail"><h2>「こうなったら失敗」を先に書く</h2>
+<p>企画書に、一番悪いことを書いておきました。鳴るべきときにアラームが鳴らないことです。そこで、画面より先にアラームの時刻を計算する部分を作り、間違いがすぐわかるようにテストを付けました。</p>
+<p>午前0時30分に始まる勤務の1時間前のアラームは、前の日の午後11時30分に鳴る必要があります。このように間違えやすい例を一つずつ伝えると、AIがテストにしてくれます。コードは読めなくても、こうした例は私が一番よく知っています。</p>
+<div class="ask"><h3>こう頼んでみてください</h3><blockquote>このアプリで絶対に起きてはいけないのは[一番悪いこと]です。
+画面を作る前に計算する部分を作り、それが起きないことを確かめるテストを付けてください。
+間違えやすい例は先に見つけて、正しい答えを私に聞いてください。</blockquote><button class="plain" type="button" data-copy>依頼文をコピー</button></div>
+<p><a href="https://www.youtube.com/watch?v=OU10rUQt21Q">動画（韓国語）：画面より骨組みが先</a></p></article>
+
+<article id="review"><h2>確認は新しい会話に任せる</h2>
+<p>コードを書いたAIは、見落としたところをまた見落としがちです。そこで、前の会話を知らない新しい会話を開き、確認だけを頼みました。深夜0時をまたぐ勤務や、もう過ぎたアラームなど、必ず見てほしいところも伝えました。</p>
+<p>問題が八つ見つかりました。起床アラームが1日早く鳴り、肝心の日に鳴らないこともありました。直すときは、その問題を再現するテストを先に書いてもらいました。</p>
+<div class="ask"><h3>新しい会話でこう頼んでみてください</h3><blockquote>このフォルダのコードを、初めて見る確認者として見てください。直さずに、問題だけを探してください。
+特に[心配な状況を二つか三つ]を必ず見てください。
+問題ごとに、どんなときに何が起きるのかをやさしい言葉で書き、深刻なものから並べてください。</blockquote><button class="plain" type="button" data-copy>依頼文をコピー</button></div>
+<p><a href="https://www.youtube.com/shorts/mSmgUWl8-kg">ショート（韓国語）：アラームの計算を確認したら、穴が八つ</a></p></article>
+
+<article id="unsure"><h2>わからなければ、入れずに聞いてもらう</h2>
+<p>勤務表の写真を読ませると、名前は131か所すべて正しかったのに、写真を縮小すると位置は73%しか合いませんでした。隣の列に一つずつずれていたのです。間違った勤務がカレンダーに入るのは、空欄より危険です。</p>
+<p>そこで、自信のない日は「？」のまま残し、私が確認するまでカレンダーとアラームを変えないようにしました。AIが読み取った値を使うアプリなら、この決まりを先に作っておくとよいです。</p>
+<div class="ask"><h3>こう頼んでみてください</h3><blockquote>自信のない値は推測で埋めず、「要確認」として残してください。
+私がプレビューで確認を押すまで、保存した内容を変えないでください。
+合っていたもの、間違っていたもの、わからないとしたものを分けて数えてください。</blockquote><button class="plain" type="button" data-copy>依頼文をコピー</button></div>
+<p><a href="https://www.youtube.com/watch?v=pHYdLqSxO8g">動画（韓国語）：勤務表の写真をAIに読ませてみたら</a></p></article>
+
+<article id="proof"><h2>「できました」には根拠を聞く</h2>
+<p>私のiPhoneで最初のアラームが鳴ったときも、すぐに成功とは書きませんでした。次のアラームが自動で設定されたのか、私がアプリを開いたから設定されたのか、区別できなかったからです。そこで、いつ、なぜ設定したかを記録するようにして、もう一度試しました。</p>
+<p>画面が出ることと、正しく動くことは別です。何を見て「できました」と言うのかを聞くと、確かめていないところが見えてきます。</p>
+<div class="ask"><h3>こう頼んでみてください</h3><blockquote>できたと言う前に実際に動かし、何を見たか教えてください。
+確かめたことと、確かめられなかったことを分けて書いてください。
+確かめられなかったことは、私がどう試せばよいか教えてください。</blockquote><button class="plain" type="button" data-copy>依頼文をコピー</button></div>
+<p><a href="https://www.youtube.com/watch?v=o4RbiilUtk0">動画（韓国語）：私のiPhoneで最初のアラームが鳴った日</a></p></article>
+
+<article id="cost"><h2>かかったお金</h2>
+<ul><li>AIの利用料：5月から9月までは月3万ウォンほど、10月と11月は使う量が増えて月15万ウォンほど</li><li>11月までにAIに払った金額：合計で約44万ウォン</li><li>Appleの開発者登録料：年12万9千ウォン</li></ul>
+<p>Mac miniは持っていたものを使いました。最初は安いプランで十分でした。毎日何時間も頼むようになってから上げても遅くありません。</p>
+<p><a href="https://www.youtube.com/shorts/9momePTWBIc">ショート（韓国語）：AIでアプリを作るといくらかかる？</a></p></article>
+</main></div>
+<div class="tape" aria-hidden="true"></div>
+<footer class="wrap"><p>試していて困ったことがあれば、 <a href="https://www.youtube.com/@교대근무개발실">YouTubeのコメント</a>で教えてください。</p></footer>
+</body></html>

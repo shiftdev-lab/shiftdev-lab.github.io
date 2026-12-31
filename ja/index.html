@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja" data-shift="day">
+<head>
+<meta charset="utf-8"><base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>交代勤務開発室</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/ja/"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/"><!--/alt-->
+<meta name="description" content="プログラミングを学んだことのない交代勤務者が、AIと一緒にアプリとゲームを作り、その方法を紹介しています。">
+<meta property="og:title" content="交代勤務開発室"><meta property="og:description" content="AIでアプリとゲームを作る方法と、これまでに作ったもの"><meta property="og:type" content="website">
+<link rel="icon" href="img/banjang-icon.png"><link rel="apple-touch-icon" href="img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="交代勤務開発室"><meta name="application-name" content="交代勤務開発室"><link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="plain" id="shift" type="button">夜勤の画面にする</button>
+    <nav aria-label="メニュー"><a href="/ja/#made">アプリとゲーム</a><a href="/ja/ai.html">AIの使い方</a><a href="/ja/play/">ゲームで遊ぶ</a><a href="/ja/map/">3Dマップ</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a><!--lang--><details class="lang"><summary>日本語</summary><div><a href="/" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/" data-lang="ja" lang="ja" hreflang="ja" aria-current=true>日本語</a></div></details><!--/lang--></nav></div>
+  <main class="hero">
+    <div class="say"><h1>交代勤務<br>開発室</h1>
+      <p>交代勤務をしながら、プログラミングを学んだことのない私が、AIと一緒にアプリとゲームを作っています。作り方と作ったものをここで紹介します。</p>
+      <img class="cat" src="img/banjang.webp" width="640" height="835" alt="ヘルメットをかぶったネコの班長"></div>
+    <div class="roster"><header><button type="button" aria-label="前の月">‹</button><h2>勤務表</h2><button type="button" aria-label="次の月">›</button></header>
+      <div class="days"></div>
+      <div class="picked" aria-live="polite"></div>
+      <div class="key"><span style="--c:#b26c0b">動画の日</span><span style="--c:#6a57cc">ショートの日</span><span style="--c:var(--cell)">休みの日</span></div></div>
+  </main>
+</div>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wrap" id="made">
+  <h2>アプリとゲーム</h2>
+  <p class="lead">ブラウザで動くものはここで開き、アプリはApp Storeから入手できます。まだ公開していないものは、どこまで進んだかを書いています。</p>
+  <div class="map">
+    <a href="/ja/map/" aria-label="清州3Dさんぽを開く"><img src="img/map.webp" width="1400" height="860" alt="上党路の上空から見下ろした清州市街の3Dマップ"></a>
+    <div><h3>清州3Dさんぽ</h3>
+      <p>市役所前から出発し、韓国・清州（チョンジュ）市の全域を歩いたり飛んだりできるマップです。天気は今の清州に合わせて変わります。</p>
+      <a class="btn" href="/ja/map/">マップを開く</a>
+      <div class="meter"><p><b data-n></b><span data-max></span></p><div class="bar"><i></i></div>
+        <small>マップは無料で、GitHubで公開しています。GitHubが勧める上限は月100GBなので、1回約 <span data-mb></span>MBのマップがダウンロードされるたびに1を足します。毎月1日に0から数え直します。</small></div></div>
+  </div>
+
+  <div class="made"><div><div class="id"><img src="img/rugs-icon.webp" width="136" height="136" alt=""><div><h3>Rugs Then Dark</h3><p>iPhoneのゲーム</p></div></div>
+      <p>赤ちゃんを寝かしつけた部屋から、そっと抜け出すパズルです。明かりがついているうちにラグを置いて音の鳴らない道を作り、明かりを消したら、その道を思い出しながら一歩ずつ進みます。全216ステージです。</p>
+      <p class="wait">制作を終えて、テストをしています。ストアではまだ公開していません。</p>
+      <a class="btn" href="/ja/play/#rugs">ブラウザで遊ぶ</a></div>
+    <div class="shots"><img src="img/rugs-1.webp" width="480" height="1039" loading="lazy" alt="明かりのついた赤ちゃんの部屋にラグを置いた画面"><img src="img/rugs-2.webp" width="480" height="1039" loading="lazy" alt="明かりを消し、覚えた道を歩いて部屋を出る画面"><img src="img/rugs-3.webp" width="480" height="1039" loading="lazy" alt="窓ごとに1ステージずつ入っている家の画面"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/tidy-icon.webp" width="136" height="136" alt=""><div><h3>部屋の片づけパズル</h3><p>iPhoneのゲーム、名前は検討中</p></div></div>
+      <p>手がかりを読んで、傘、植木鉢、時計などを正しい場所に置く推理パズルです。</p>
+      <p class="wait">テスト版を仕上げています。</p>
+      <a class="btn" href="/ja/play/#tidy">ブラウザで遊ぶ</a></div>
+    <div class="shots"><img src="img/tidy-1.webp" width="480" height="1039" loading="lazy" alt="部屋と片づける物が並んだ画面"><img src="img/tidy-2.webp" width="480" height="1039" loading="lazy" alt="すべての物を正しい場所に置いた画面"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/tour-icon.webp" width="136" height="136" alt=""><div><h3>子どもが自分の絵を案内するアプリ</h3><p>iPhoneアプリ、名前は検討中</p></div></div>
+      <p>子どもが自分で描いた絵を画面の中の毛布のテントに飾り、キャラクターと一緒に絵の間を回りながら自分で紹介します。キャラクターが歩いた道も、子どもが指し示したところも、声も、そのまま1本の動画として残ります。案内役のキャラクターも自分で着せ替えできます。</p>
+      <p class="wait">制作を終えて、テストをしています。ストアではまだ公開していません。</p></div>
+    <div class="shots"><img src="img/tour-1.webp" width="480" height="1039" loading="lazy" alt="毛布のテントの中に子どもの絵が飾られた画面"><img src="img/tour-2.webp" width="480" height="1039" loading="lazy" alt="キャラクターがネコの絵を懐中電灯で照らす画面"><img src="img/tour-3.webp" width="480" height="1039" loading="lazy" alt="キャラクターの帽子を選ぶ画面"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/alarm-icon.webp" width="136" height="136" alt=""><div><h3>Shift Alarm</h3><p>iPhone、Apple Watch</p></div></div>
+      <p>勤務表を一度入れると、起床と休憩のアラームが勤務に合わせて自動で設定されます。勤務が変わればアラームも変わります。このチャンネルの最初のアプリです。韓国語と英語に対応し、今は韓国とアメリカのApp Storeだけで公開しています。</p>
+      <a class="btn" href="https://apps.apple.com/us/app/id6838400300">App Storeで見る</a></div>
+    <div class="shots"><img src="img/alarm-1.webp" width="500" height="1087" loading="lazy" alt="今日の勤務と休憩時間の画面"><img src="img/alarm-2.webp" width="500" height="1087" loading="lazy" alt="1か月の勤務カレンダーの画面"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/promise-icon.webp" width="136" height="136" alt=""><div><h3>Seed Promise</h3><p>iPhone、iPadのゲーム</p></div></div>
+      <p>エデンの園から始まる聖書の物語の中を歩き、謎を解くドット絵の冒険ゲームです。全120章が無料で、課金も広告もありません。</p>
+      <p class="wait">App Storeの審査を待っています。</p>
+      <p><a href="https://kmhistory159-byte.github.io/seedpromise-site/">ゲームの紹介を見る</a></p></div>
+    <div class="wide"><img src="img/promise.webp" width="1400" height="647" loading="lazy" alt="ノアの箱船を造るゲーム画面"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/play-icon.webp" width="136" height="136" alt=""><div><h3>Seed Playground</h3><p>iPhoneのゲーム</p></div></div>
+      <p>塔を積む、リズムに合わせる、星をつなぐなど、短く楽しめる遊びを一つの庭に集めました。</p>
+      <p class="wait">テスト版を仕上げています。</p>
+      <a class="btn" href="/ja/play/#garden">ブラウザで遊ぶ</a></div>
+    <div class="shots"><img src="img/play-1.webp" width="480" height="1038" loading="lazy" alt="遊びを選ぶ庭の画面"><img src="img/play-2.webp" width="480" height="1038" loading="lazy" alt="種の塔を積む画面"><img src="img/play-3.webp" width="480" height="1038" loading="lazy" alt="リズムゲームの画面"></div></div>
+</section>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wrap" id="ai">
+  <h2>AIでアプリを作る方法</h2>
+  <p class="lead">Shift Alarmを作りながら実際に試し、効果があった方法です。そのままコピーして使える依頼文も付けました。</p>
+  <ul class="learn">
+    <li><a href="/ja/ai.html#plan"><b>企画書を頼み、質問してもらう</b><span>一行の答え六つ、40分でできた企画書</span></a></li>
+    <li><a href="/ja/ai.html#risk"><b>一番心配なことから小さく試す</b><span>アラームを2,297個入れたテストアプリ</span></a></li>
+    <li><a href="/ja/ai.html#fail"><b>「こうなったら失敗」を先に書く</b><span>画面より計算を先に作った理由</span></a></li>
+    <li><a href="/ja/ai.html#review"><b>確認は新しい会話に任せる</b><span>作ったAIが見落とした八つの問題</span></a></li>
+    <li><a href="/ja/ai.html#unsure"><b>わからなければ、入れずに聞いてもらう</b><span>写真の読み取り：名前100%、位置73%</span></a></li>
+    <li><a href="/ja/ai.html#proof"><b>「できました」には根拠を聞く</b><span>鳴ったアラームを成功と書かなかった理由</span></a></li>
+    <li><a href="/ja/ai.html#cost"><b>かかったお金</b><span>AIの利用料とAppleの開発者登録料</span></a></li>
+  </ul>
+</section>
+<div class="tape" aria-hidden="true"></div>
+<footer class="wrap"><p>質問や、作ってほしいアプリは <a href="https://www.youtube.com/@교대근무개발실">YouTubeのコメント</a>で教えてください。</p>
+  <p>このサイトは名前、連絡先、位置情報を集めません。マップのダウンロード回数だけを数えます。</p></footer>
+</body></html>

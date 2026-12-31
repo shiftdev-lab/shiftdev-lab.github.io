@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" data-shift="day">
+<head>
+<meta charset="utf-8"><base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio por Turnos</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/es/"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/"><!--/alt-->
+<meta name="description" content="Alguien que trabaja por turnos y nunca aprendió a programar crea apps y juegos con IA, y cuenta cómo lo hace.">
+<meta property="og:title" content="Laboratorio por Turnos"><meta property="og:description" content="Cómo crear apps y juegos con IA, y los que ya están hechos"><meta property="og:type" content="website">
+<link rel="icon" href="img/banjang-icon.png"><link rel="apple-touch-icon" href="img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="Laboratorio por Turnos"><meta name="application-name" content="Laboratorio por Turnos"><link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="plain" id="shift" type="button">Ver en modo noche</button>
+    <nav aria-label="Menú"><a href="/es/#made">Apps y juegos</a><a href="/es/ai.html">Usar la IA</a><a href="/es/play/">Jugar</a><a href="/es/map/">Mapa 3D</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a><!--lang--><details class="lang"><summary>Español</summary><div><a href="/" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/" data-lang="es" lang="es" hreflang="es" aria-current=true>Español</a><a href="/ru/" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></nav></div>
+  <main class="hero">
+    <div class="say"><h1>Laboratorio<br>por Turnos</h1>
+      <p>Trabajo por turnos y nunca aprendí a programar. Creo apps y juegos con IA, y aquí comparto los métodos y los resultados.</p>
+      <img class="cat" src="img/banjang.webp" width="640" height="835" alt="El capataz, un gato con casco"></div>
+    <div class="roster"><header><button type="button" aria-label="Mes anterior">‹</button><h2>Turnos</h2><button type="button" aria-label="Mes siguiente">›</button></header>
+      <div class="days"></div>
+      <div class="picked" aria-live="polite"></div>
+      <div class="key"><span style="--c:#b26c0b">Día de vídeo</span><span style="--c:#6a57cc">Día de Short</span><span style="--c:var(--cell)">Descanso</span></div></div>
+  </main>
+</div>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wrap" id="made">
+  <h2>Apps y juegos</h2>
+  <p class="lead">Lo que funciona en el navegador se abre aquí mismo; las apps se descargan del App Store. De lo que aún no ha salido, indico en qué punto está.</p>
+  <div class="map">
+    <a href="/es/map/" aria-label="Abrir Cheongju 3D"><img src="img/map.webp" width="1400" height="860" alt="Mapa 3D del centro de Cheongju visto desde lo alto de Sangdang-ro"></a>
+    <div><h3>Paseo 3D por Cheongju</h3>
+      <p>Sal desde el ayuntamiento y recorre a pie o volando toda la ciudad de Cheongju, en Corea del Sur. El tiempo es el que hace ahora en Cheongju.</p>
+      <a class="btn" href="/es/map/">Abrir el mapa</a>
+      <div class="meter"><p><b data-n></b><span data-max></span></p><div class="bar"><i></i></div>
+        <small>El mapa es gratis y está alojado en GitHub. GitHub recomienda no pasar de 100 GB al mes, así que cada descarga de unos <span data-mb></span> MB suma 1 al contador. El día 1 de cada mes vuelve a empezar desde 0.</small></div></div>
+  </div>
+
+  <div class="made"><div><div class="id"><img src="img/rugs-icon.webp" width="136" height="136" alt=""><div><h3>Rugs Then Dark</h3><p>Juego para iPhone</p></div></div>
+      <p>Un juego de puzles en el que sales de puntillas del cuarto donde acabas de dormir al bebé. Con la luz encendida, colocas alfombrillas para preparar un camino silencioso; al apagarla, sales paso a paso siguiendo ese camino de memoria. Son 216 niveles en total.</p>
+      <p class="wait">Ya está terminado y ahora lo estoy probando. Todavía no está en el App Store.</p>
+      <a class="btn" href="/es/play/#rugs">Jugar en el navegador</a></div>
+    <div class="shots"><img src="img/rugs-1.webp" width="480" height="1039" loading="lazy" alt="Pantalla del cuarto del bebé con la luz encendida y alfombrillas colocadas en el suelo"><img src="img/rugs-2.webp" width="480" height="1039" loading="lazy" alt="Pantalla con la luz apagada, saliendo por el camino memorizado"><img src="img/rugs-3.webp" width="480" height="1039" loading="lazy" alt="Pantalla de la casa, con un nivel en cada ventana"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/tidy-icon.webp" width="136" height="136" alt=""><div><h3>Puzle de ordenar la habitación</h3><p>Juego para iPhone, nombre por decidir</p></div></div>
+      <p>Un puzle de deducción: lee las pistas y coloca cosas como un paraguas, una maceta o un reloj en su sitio.</p>
+      <p class="wait">La versión de prueba se está puliendo.</p>
+      <a class="btn" href="/es/play/#tidy">Jugar en el navegador</a></div>
+    <div class="shots"><img src="img/tidy-1.webp" width="480" height="1039" loading="lazy" alt="Una habitación con las cosas por ordenar"><img src="img/tidy-2.webp" width="480" height="1039" loading="lazy" alt="La habitación con todo en su sitio"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/tour-icon.webp" width="136" height="136" alt=""><div><h3>App para que los niños hagan de guía de sus dibujos</h3><p>App para iPhone, nombre por decidir</p></div></div>
+      <p>El niño cuelga sus dibujos en una tienda de campaña hecha con mantas que aparece en la pantalla y él mismo los presenta, paseando entre ellos con un personaje. El camino que recorre el personaje, lo que señala el niño y su voz quedan tal cual en un solo vídeo. También puede personalizar a su gusto el personaje que hace de guía.</p>
+      <p class="wait">Ya está terminado y ahora lo estoy probando. Todavía no está en el App Store.</p></div>
+    <div class="shots"><img src="img/tour-1.webp" width="480" height="1039" loading="lazy" alt="Pantalla con dibujos infantiles colgados dentro de una tienda de campaña hecha con mantas"><img src="img/tour-2.webp" width="480" height="1039" loading="lazy" alt="Pantalla en la que el personaje ilumina con una linterna el dibujo de un gato"><img src="img/tour-3.webp" width="480" height="1039" loading="lazy" alt="Pantalla para elegir el gorro del personaje"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/alarm-icon.webp" width="136" height="136" alt=""><div><h3>Shift Alarm</h3><p>iPhone, Apple Watch</p></div></div>
+      <p>Introduce tus turnos una vez y las alarmas para despertarte y para los descansos se ajustan solas. Si cambia un turno, también cambian las alarmas. Es la primera app del canal. Está en coreano e inglés, y solo en el App Store de Corea y de Estados Unidos.</p>
+      <a class="btn" href="https://apps.apple.com/us/app/id6838400300">Ver en el App Store</a></div>
+    <div class="shots"><img src="img/alarm-1.webp" width="500" height="1087" loading="lazy" alt="Pantalla con el turno de hoy y los descansos"><img src="img/alarm-2.webp" width="500" height="1087" loading="lazy" alt="Pantalla con el calendario mensual de turnos"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/promise-icon.webp" width="136" height="136" alt=""><div><h3>Seed Promise</h3><p>Juego para iPhone y iPad</p></div></div>
+      <p>Una aventura en pixel art en la que recorres relatos de la Biblia, desde el jardín de Edén, y resuelves acertijos. Los 120 capítulos son gratis, sin compras ni anuncios.</p>
+      <p class="wait">A la espera de la revisión del App Store.</p>
+      <p><a href="https://kmhistory159-byte.github.io/seedpromise-site/">Más sobre el juego</a></p></div>
+    <div class="wide"><img src="img/promise.webp" width="1400" height="647" loading="lazy" alt="Escena del juego: la construcción del arca de Noé"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/play-icon.webp" width="136" height="136" alt=""><div><h3>Seed Playground</h3><p>Juego para iPhone</p></div></div>
+      <p>Juegos cortos reunidos en un jardín: apilar una torre, seguir el ritmo, unir estrellas.</p>
+      <p class="wait">La versión de prueba se está puliendo.</p>
+      <a class="btn" href="/es/play/#garden">Jugar en el navegador</a></div>
+    <div class="shots"><img src="img/play-1.webp" width="480" height="1038" loading="lazy" alt="Jardín donde se elige el juego"><img src="img/play-2.webp" width="480" height="1038" loading="lazy" alt="Pantalla de la torre de semillas"><img src="img/play-3.webp" width="480" height="1038" loading="lazy" alt="Pantalla del juego de ritmo"></div></div>
+</section>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wrap" id="ai">
+  <h2>Cómo crear una app con IA</h2>
+  <p class="lead">Estos métodos me funcionaron al crear Shift Alarm. Cada uno trae un texto que puedes copiar y usar.</p>
+  <ul class="learn">
+    <li><a href="/es/ai.html#plan"><b>Pide un plan y deja que te pregunte</b><span>Seis respuestas de una línea, un plan en 40 minutos</span></a></li>
+    <li><a href="/es/ai.html#risk"><b>Prueba primero lo que más te preocupa, en pequeño</b><span>Una app de prueba con 2.297 alarmas</span></a></li>
+    <li><a href="/es/ai.html#fail"><b>Escribe primero qué sería un fracaso</b><span>Por qué los cálculos fueron antes que las pantallas</span></a></li>
+    <li><a href="/es/ai.html#review"><b>Encarga la revisión a un chat nuevo</b><span>Ocho fallos que la IA autora no vio</span></a></li>
+    <li><a href="/es/ai.html#unsure"><b>Si duda, que pregunte en vez de rellenar</b><span>Leer una foto: nombres 100 %, posiciones 73 %</span></a></li>
+    <li><a href="/es/ai.html#proof"><b>Cuando diga «listo», pide pruebas</b><span>Por qué una alarma que sonó no se anotó como éxito</span></a></li>
+    <li><a href="/es/ai.html#cost"><b>Lo que ha costado</b><span>Suscripción de IA y cuota de desarrollador de Apple</span></a></li>
+  </ul>
+</section>
+<div class="tape" aria-hidden="true"></div>
+<footer class="wrap"><p>Envía tus preguntas, o ideas de apps que te gustaría ver, en los <a href="https://www.youtube.com/@교대근무개발실">comentarios de YouTube</a>.</p>
+  <p>Esta web no recoge nombres, datos de contacto ni ubicaciones. Solo cuenta las descargas del mapa.</p></footer>
+</body></html>

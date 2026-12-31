@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-shift="day">
+<head>
+<meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用AI做应用的方法 | 倒班开发室</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/zh/ai.html"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/ai.html"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/ai.html"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/ai.html"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/ai.html"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/ai.html"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/ai.html"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/ai.html"><!--/alt-->
+<meta name="description" content="不会编程的倒班工作者在推出应用时用过的有效AI方法，附可复制的提示词">
+<link rel="icon" href="img/banjang-icon.png"><link rel="apple-touch-icon" href="img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="倒班开发室"><meta name="application-name" content="倒班开发室"><link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="wrap"><div class="top"><a class="name" href="/zh/">倒班开发室</a>
+  <nav aria-label="菜单"><a href="/zh/#made">应用和游戏</a><a href="/zh/ai.html" aria-current="page">AI用法</a><a href="/zh/play/">玩游戏</a><a href="/zh/map/">3D地图</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a><!--lang--><details class="lang"><summary>中文</summary><div><a href="/ai.html" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/ai.html" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/ai.html" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/ai.html" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/ai.html" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans" aria-current=true>中文</a><a href="/ja/ai.html" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></nav></div></div>
+<div class="tape" aria-hidden="true"></div>
+<div class="wrap guidehead"><h1>用AI做应用的方法</h1>
+<p class="lead">我没有学过编程。我用平常的话请AI编程工具（Claude Code）来做，试用做出来的东西，再告诉它哪里要改。下面按先后顺序，写下了帮助我把Shift Alarm送上App Store的方法。</p></div>
+<div class="wrap guide">
+<aside><nav aria-label="目录"><a href="/zh/ai.html#plan">先要一份计划书，让AI来提问</a><a href="/zh/ai.html#risk">最担心的事，先小规模测试</a><a href="/zh/ai.html#fail">先写下怎样算失败</a><a href="/zh/ai.html#review">检查交给新对话</a><a href="/zh/ai.html#unsure">不确定就问，不要直接填</a><a href="/zh/ai.html#proof">听到“好了”，就要问依据</a><a href="/zh/ai.html#cost">一共花了多少钱</a></nav></aside>
+<main>
+<article id="plan"><h2>先要一份计划书，让AI来提问</h2>
+<p>我没有一开始就说“帮我做个应用”，而是请它写计划书。AI没有马上动笔，先问了六个问题，我每个都只用一句话回答：给谁用、怎样输入排班表、哪些免费哪些收费。计划书大约用了40分钟。</p>
+<p>当时也决定了不做什么。与他人共享班次需要服务器和账号，所以没有放进第一版。</p>
+<div class="ask"><h3>可以这样请AI帮忙</h3><blockquote>我想做[你想做的应用]。先不要动手做，请先写一份计划书。
+动笔之前，请把你必须知道的事一次一个地问我。
+也请写出第一版最好不做的功能和理由。</blockquote><button class="plain" type="button" data-copy>复制提示词</button></div>
+<p><a href="https://www.youtube.com/watch?v=TD4mzThW3Ss">视频（韩语）：让AI写应用计划书，它先向我提问</a></p></article>
+
+<article id="risk"><h2>最担心的事，先小规模测试</h2>
+<p>计划书再好，如果iPhone不真的响铃，就没有意义。所以先做了一个只有几个按钮的测试应用，只看两件事：关掉应用后闹钟还响不响，最多能设多少个。结果设进了2,297个。</p>
+<p>Apple开发者计划在韩国每年12万9千韩元，我是在通过这项测试之后才付费的。用免费的Apple账号，也可以把应用装到自己的iPhone上。</p>
+<div class="ask"><h3>可以这样请AI帮忙</h3><blockquote>请从这份计划里选出一件事：如果它行不通，其他都没有意义。
+请做一个只验证这件事、用完就扔的小应用。
+请先写明看到什么才算通过。</blockquote><button class="plain" type="button" data-copy>复制提示词</button></div>
+<p><a href="https://www.youtube.com/watch?v=2l_6No3zOxI">视频（韩语）：iPhone最多能设多少个闹钟？我设了2,297个</a></p></article>
+
+<article id="fail"><h2>先写下怎样算失败</h2>
+<p>计划书里写明了最坏的情况：闹钟该响的时候没有响。所以先做计算闹钟时间的部分，再做画面，并加上测试，一出错就能发现。</p>
+<p>凌晨0点30分开始的班，提前一小时的闹钟应该在前一天晚上11点30分响。我把这类容易弄混的情况一个个说出来，AI就把它们写成测试。我看不懂代码，但这些情况我最清楚。</p>
+<div class="ask"><h3>可以这样请AI帮忙</h3><blockquote>这个应用绝对不能发生的事是[最坏的情况]。
+在做画面之前，请先做计算的部分，并加上测试，确认这件事不会发生。
+容易弄混的情况，请你先找出来，再问我正确答案。</blockquote><button class="plain" type="button" data-copy>复制提示词</button></div>
+<p><a href="https://www.youtube.com/watch?v=OU10rUQt21Q">视频（韩语）：先搭骨架，再做画面</a></p></article>
+
+<article id="review"><h2>检查交给新对话</h2>
+<p>写代码的AI，漏掉过的地方很容易再漏一次。所以我开了一个不知道之前内容的新对话，只请它检查。我还说明了一定要看的地方，例如跨过午夜的班次、已经过去的闹钟。</p>
+<p>它找出了八个问题。有些日子，起床闹钟早响了一天，当天反而没有闹钟。修改时，我请它先写出能重现问题的测试。</p>
+<div class="ask"><h3>在新对话里可以这样说</h3><blockquote>请以第一次看到这个文件夹里代码的检查者身份来看。不要修改，只找问题。
+请特别检查[两三种你担心的情况]。
+每个问题都用简单的话写明在什么情况下会出什么错，从最严重的开始排列。</blockquote><button class="plain" type="button" data-copy>复制提示词</button></div>
+<p><a href="https://www.youtube.com/shorts/mSmgUWl8-kg">短片（韩语）：检查闹钟计算，发现八个漏洞</a></p></article>
+
+<article id="unsure"><h2>不确定就问，不要直接填</h2>
+<p>让AI读取排班表照片时，131个姓名全部正确，但照片缩小后，位置只对了73%，内容错到了旁边一栏。日历里出现错误的班次，比空着更危险。</p>
+<p>所以没有把握的日子就留下问号，在我确认之前，不改动日历和闹钟。如果你的应用要使用AI读取的数据，最好先定下这条规则。</p>
+<div class="ask"><h3>可以这样请AI帮忙</h3><blockquote>没有把握的值不要猜，请标为“需要确认”。
+在我按下预览中的确认之前，不要改动已保存的内容。
+请分别统计答对的、答错的和表示不知道的数量。</blockquote><button class="plain" type="button" data-copy>复制提示词</button></div>
+<p><a href="https://www.youtube.com/watch?v=pHYdLqSxO8g">视频（韩语）：让AI读取排班表照片</a></p></article>
+
+<article id="proof"><h2>听到“好了”，就要问依据</h2>
+<p>第一个闹钟在我的iPhone上响起时，我没有马上记为成功。因为分不清下一个闹钟是自动设好的，还是因为我打开了应用才设好的。所以我请它记录每次设定的时间和原因，然后重新测试。</p>
+<p>画面出现和真正能用是两回事。问一问它看到了什么才说“好了”，没有确认的地方就会显露出来。</p>
+<div class="ask"><h3>可以这样请AI帮忙</h3><blockquote>在说完成之前，请实际运行，并告诉我你看到了什么。
+请把已确认的和无法确认的分开写。
+无法确认的部分，请告诉我可以怎样自己检查。</blockquote><button class="plain" type="button" data-copy>复制提示词</button></div>
+<p><a href="https://www.youtube.com/watch?v=o4RbiilUtk0">视频（韩语）：第一个闹钟在我的iPhone上响起的那天</a></p></article>
+
+<article id="cost"><h2>一共花了多少钱</h2>
+<ul><li>AI订阅费：5月到9月每月约3万韩元；10月和11月用得更多，每月约15万韩元</li><li>截至11月付给AI的费用：共约44万韩元</li><li>Apple开发者计划：每年12万9千韩元</li></ul>
+<p>Mac mini用的是原来就有的。刚开始，便宜的方案就够了。等到每天要用好几个小时，再升级也不迟。</p>
+<p><a href="https://www.youtube.com/shorts/9momePTWBIc">短片（韩语）：用AI做应用要花多少钱？</a></p></article>
+</main></div>
+<div class="tape" aria-hidden="true"></div>
+<footer class="wrap"><p>如果试的时候遇到困难，请写在 <a href="https://www.youtube.com/@교대근무개발실">YouTube评论</a>里。</p></footer>
+</body></html>

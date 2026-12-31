@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru" data-shift="day">
+<head>
+<meta charset="utf-8"><base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сменная лаборатория</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/ru/"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/"><!--/alt-->
+<meta name="description" content="Приложения и игры, которые создаёт с помощью ИИ человек со сменным графиком и без опыта программирования, и рассказ о том, как это делается.">
+<meta property="og:title" content="Сменная лаборатория"><meta property="og:description" content="Как создавать приложения и игры с помощью ИИ и что уже получилось"><meta property="og:type" content="website">
+<link rel="icon" href="img/banjang-icon.png"><link rel="apple-touch-icon" href="img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="Сменная лаборатория"><meta name="application-name" content="Сменная лаборатория"><link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="plain" id="shift" type="button">Ночной вид</button>
+    <nav aria-label="Меню"><a href="/ru/#made">Приложения и игры</a><a href="/ru/ai.html">Работа с ИИ</a><a href="/ru/play/">Игры</a><a href="/ru/map/">3D-карта</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a><!--lang--><details class="lang"><summary>Русский</summary><div><a href="/" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/" data-lang="ru" lang="ru" hreflang="ru" aria-current=true>Русский</a><a href="/zh/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></nav></div>
+  <main class="hero">
+    <div class="say"><h1>Сменная<br>лаборатория</h1>
+      <p>Я работаю посменно и не умею программировать. С помощью ИИ я создаю приложения и игры, а здесь делюсь методами и результатами.</p>
+      <img class="cat" src="img/banjang.webp" width="640" height="835" alt="Бригадир — кот в каске"></div>
+    <div class="roster"><header><button type="button" aria-label="Предыдущий месяц">‹</button><h2>График</h2><button type="button" aria-label="Следующий месяц">›</button></header>
+      <div class="days"></div>
+      <div class="picked" aria-live="polite"></div>
+      <div class="key"><span style="--c:#b26c0b">Вышло видео</span><span style="--c:#6a57cc">Вышел Shorts</span><span style="--c:var(--cell)">Выходной</span></div></div>
+  </main>
+</div>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wrap" id="made">
+  <h2>Приложения и игры</h2>
+  <p class="lead">То, что работает в браузере, открывается прямо здесь, а приложения можно скачать в App Store. Если что-то ещё не вышло, я пишу, на каком оно этапе.</p>
+  <div class="map">
+    <a href="/ru/map/" aria-label="Открыть 3D-прогулку по Чхонджу"><img src="img/map.webp" width="1400" height="860" alt="3D-карта центра Чхонджу, вид с высоты над улицей Сандан-ро"></a>
+    <div><h3>3D-прогулка по Чхонджу</h3>
+      <p>Начните у мэрии и пройдите пешком или облетите весь город Чхонджу в Южной Корее. Погода на карте такая же, как сейчас в Чхонджу.</p>
+      <a class="btn" href="/ru/map/">Открыть карту</a>
+      <div class="meter"><p><b data-n></b><span data-max></span></p><div class="bar"><i></i></div>
+        <small>Карта бесплатная и размещена на GitHub. GitHub рекомендует не превышать 100 ГБ в месяц, поэтому каждая загрузка примерно <span data-mb></span> МБ прибавляет к счётчику 1. Первого числа каждого месяца счёт начинается с 0.</small></div></div>
+  </div>
+
+  <div class="made"><div><div class="id"><img src="img/rugs-icon.webp" width="136" height="136" alt=""><div><h3>Rugs Then Dark</h3><p>Игра для iPhone</p></div></div>
+      <p>Головоломка о том, как на цыпочках выйти из комнаты, где вы только что уложили малыша спать. Пока горит свет, разложите коврики и проложите тихий путь, а затем выключите свет и пройдите его по памяти, шаг за шагом. Всего 216 уровней.</p>
+      <p class="wait">Игра готова и сейчас тестируется. В App Store её пока нет.</p>
+      <a class="btn" href="/ru/play/#rugs">Играть в браузере</a></div>
+    <div class="shots"><img src="img/rugs-1.webp" width="480" height="1039" loading="lazy" alt="Детская с включённым светом, на полу разложены коврики"><img src="img/rugs-2.webp" width="480" height="1039" loading="lazy" alt="Свет выключен, путь к выходу проходят по памяти"><img src="img/rugs-3.webp" width="480" height="1039" loading="lazy" alt="Экран с домом, где в каждом окне свой уровень"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/tidy-icon.webp" width="136" height="136" alt=""><div><h3>Головоломка «Уборка в комнате»</h3><p>Игра для iPhone, название ещё выбираю</p></div></div>
+      <p>Логическая головоломка: читайте подсказки и ставьте зонт, цветок в горшке, часы и другие вещи на свои места.</p>
+      <p class="wait">Тестовая версия дорабатывается.</p>
+      <a class="btn" href="/ru/play/#tidy">Играть в браузере</a></div>
+    <div class="shots"><img src="img/tidy-1.webp" width="480" height="1039" loading="lazy" alt="Комната и вещи, которые нужно разложить"><img src="img/tidy-2.webp" width="480" height="1039" loading="lazy" alt="Комната, где всё стоит на своих местах"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/tour-icon.webp" width="136" height="136" alt=""><div><h3>Doodle Docent</h3><p>Приложение для iPhone</p></div></div>
+      <p>Ребёнок развешивает свои рисунки в палатке из одеял на экране, переходит от одного к другому вместе с персонажем и сам о них рассказывает. Путь персонажа, места, на которые показал ребёнок, и его голос складываются в одно видео. Персонажа-экскурсовода тоже можно нарядить самому.</p>
+      <p class="wait">Игра готова и сейчас тестируется. В App Store её пока нет.</p></div>
+    <div class="shots"><img src="img/tour-1.webp" width="480" height="1039" loading="lazy" alt="Палатка из одеял, внутри которой висят детские рисунки"><img src="img/tour-2.webp" width="480" height="1039" loading="lazy" alt="Персонаж светит фонариком на рисунок с кошкой"><img src="img/tour-3.webp" width="480" height="1039" loading="lazy" alt="Экран выбора шапки для персонажа"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/alarm-icon.webp" width="136" height="136" alt=""><div><h3>Shift Alarm</h3><p>iPhone, Apple Watch</p></div></div>
+      <p>Один раз введите график, и будильники на подъём и перерывы настроятся по сменам. Если смена изменится, изменятся и будильники. Это первое приложение канала. Оно на корейском и английском и есть только в App Store Кореи и США.</p>
+      <a class="btn" href="https://apps.apple.com/us/app/id6838400300">Открыть в App Store</a></div>
+    <div class="shots"><img src="img/alarm-1.webp" width="500" height="1087" loading="lazy" alt="Экран с сегодняшней сменой и перерывами"><img src="img/alarm-2.webp" width="500" height="1087" loading="lazy" alt="Экран с календарём смен на месяц"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/promise-icon.webp" width="136" height="136" alt=""><div><h3>Seed Promise</h3><p>Игра для iPhone и iPad</p></div></div>
+      <p>Приключение в пиксельной графике: вы проходите по библейским историям, начиная с Эдемского сада, и решаете головоломки. Все 120 глав бесплатны, без покупок и рекламы.</p>
+      <p class="wait">Ожидает проверки App Store.</p>
+      <p><a href="https://kmhistory159-byte.github.io/seedpromise-site/">Подробнее об игре</a></p></div>
+    <div class="wide"><img src="img/promise.webp" width="1400" height="647" loading="lazy" alt="Сцена из игры: строительство Ноева ковчега"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/play-icon.webp" width="136" height="136" alt=""><div><h3>Seed Playground</h3><p>Игра для iPhone</p></div></div>
+      <p>Короткие игры в одном саду: постройте башню, попадите в ритм, соедините звёзды.</p>
+      <p class="wait">Тестовая версия дорабатывается.</p>
+      <a class="btn" href="/ru/play/#garden">Играть в браузере</a></div>
+    <div class="shots"><img src="img/play-1.webp" width="480" height="1038" loading="lazy" alt="Сад, где выбирают игру"><img src="img/play-2.webp" width="480" height="1038" loading="lazy" alt="Экран игры с башней из семян"><img src="img/play-3.webp" width="480" height="1038" loading="lazy" alt="Экран ритм-игры"></div></div>
+</section>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wrap" id="ai">
+  <h2>Как создать приложение с помощью ИИ</h2>
+  <p class="lead">Эти методы помогли мне при создании Shift Alarm. К каждому есть готовый запрос, который можно скопировать.</p>
+  <ul class="learn">
+    <li><a href="/ru/ai.html#plan"><b>Попросите план, и пусть ИИ задаёт вопросы</b><span>Шесть ответов в одну строку, план за 40 минут</span></a></li>
+    <li><a href="/ru/ai.html#risk"><b>Сначала проверьте в малом то, что тревожит больше всего</b><span>Тестовое приложение на 2297 будильников</span></a></li>
+    <li><a href="/ru/ai.html#fail"><b>Сначала запишите, что считать провалом</b><span>Почему расчёты появились раньше экранов</span></a></li>
+    <li><a href="/ru/ai.html#review"><b>Проверку поручите новому чату</b><span>Восемь ошибок, которые ИИ-автор пропустил</span></a></li>
+    <li><a href="/ru/ai.html#unsure"><b>Не уверен — пусть спросит, а не вписывает</b><span>Чтение фото: имена 100 %, места 73 %</span></a></li>
+    <li><a href="/ru/ai.html#proof"><b>На слово «готово» просите доказательства</b><span>Почему сработавший будильник не записан как успех</span></a></li>
+    <li><a href="/ru/ai.html#cost"><b>Сколько это стоило</b><span>Подписка на ИИ и взнос разработчика Apple</span></a></li>
+  </ul>
+</section>
+<div class="tape" aria-hidden="true"></div>
+<footer class="wrap"><p>Вопросы и идеи приложений присылайте в <a href="https://www.youtube.com/@교대근무개발실">комментарии на YouTube</a>.</p>
+  <p>Сайт не собирает имена, контакты и местоположение. Он считает только загрузки карты.</p></footer>
+</body></html>

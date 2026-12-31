@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-shift="day">
+<head>
+<meta charset="utf-8"><base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倒班开发室</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/zh/"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/"><!--/alt-->
+<meta name="description" content="一个没学过编程的倒班工作者用AI制作应用和游戏，并分享制作方法。">
+<meta property="og:title" content="倒班开发室"><meta property="og:description" content="用AI制作应用和游戏的方法，以及已经做出的作品"><meta property="og:type" content="website">
+<link rel="icon" href="img/banjang-icon.png"><link rel="apple-touch-icon" href="img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="倒班开发室"><meta name="application-name" content="倒班开发室"><link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><button class="plain" id="shift" type="button">切换到夜班画面</button>
+    <nav aria-label="菜单"><a href="/zh/#made">应用和游戏</a><a href="/zh/ai.html">AI用法</a><a href="/zh/play/">玩游戏</a><a href="/zh/map/">3D地图</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a><!--lang--><details class="lang"><summary>中文</summary><div><a href="/" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans" aria-current=true>中文</a><a href="/ja/" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></nav></div>
+  <main class="hero">
+    <div class="say"><h1>倒班<br>开发室</h1>
+      <p>我上倒班，没有学过编程。我用AI制作应用和游戏，并在这里分享方法和作品。</p>
+      <img class="cat" src="img/banjang.webp" width="640" height="835" alt="戴安全帽的猫班长"></div>
+    <div class="roster"><header><button type="button" aria-label="上个月">‹</button><h2>排班表</h2><button type="button" aria-label="下个月">›</button></header>
+      <div class="days"></div>
+      <div class="picked" aria-live="polite"></div>
+      <div class="key"><span style="--c:#b26c0b">发布视频</span><span style="--c:#6a57cc">发布短片</span><span style="--c:var(--cell)">休息</span></div></div>
+  </main>
+</div>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wrap" id="made">
+  <h2>应用和游戏</h2>
+  <p class="lead">能在浏览器里运行的，可以在这里直接打开；应用请到App Store下载。还没有推出的，会写明进展。</p>
+  <div class="map">
+    <a href="/zh/map/" aria-label="打开清州3D漫步"><img src="img/map.webp" width="1400" height="860" alt="从上党路上空俯瞰的清州市区3D地图"></a>
+    <div><h3>清州3D漫步</h3>
+      <p>从市政府前出发，步行或飞行游览韩国清州市全城。天气与清州当前的天气一致。</p>
+      <a class="btn" href="/zh/map/">打开地图</a>
+      <div class="meter"><p><b data-n></b><span data-max></span></p><div class="bar"><i></i></div>
+        <small>地图免费，存放在GitHub上。GitHub建议每月流量不超过100GB，所以每下载一次约 <span data-mb></span>MB的地图，计数就加1。每月1日从0重新开始。</small></div></div>
+  </div>
+
+  <div class="made"><div><div class="id"><img src="img/rugs-icon.webp" width="136" height="136" alt=""><div><h3>Rugs Then Dark</h3><p>iPhone游戏</p></div></div>
+      <p>一款从哄睡宝宝的房间里蹑手蹑脚走出来的益智游戏。趁灯还亮着，摆好小地垫，铺出一条不会发出声响的路；关灯之后，凭记忆沿着这条路一步一步走出去。共216关。</p>
+      <p class="wait">游戏已经做完，正在测试，还没有在应用商店上架。</p>
+      <a class="btn" href="/zh/play/#rugs">在浏览器里玩</a></div>
+    <div class="shots"><img src="img/rugs-1.webp" width="480" height="1039" loading="lazy" alt="在亮着灯的婴儿房里摆放小地垫的画面"><img src="img/rugs-2.webp" width="480" height="1039" loading="lazy" alt="关灯后沿着记住的路往外走的画面"><img src="img/rugs-3.webp" width="480" height="1039" loading="lazy" alt="每扇窗里各有一关的房子画面"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/tidy-icon.webp" width="136" height="136" alt=""><div><h3>整理房间解谜</h3><p>iPhone游戏，名字还没定</p></div></div>
+      <p>一款推理解谜游戏：阅读线索，把雨伞、花盆、时钟等物品放到合适的位置。</p>
+      <p class="wait">测试版正在完善。</p>
+      <a class="btn" href="/zh/play/#tidy">在浏览器里玩</a></div>
+    <div class="shots"><img src="img/tidy-1.webp" width="480" height="1039" loading="lazy" alt="房间和待整理物品的画面"><img src="img/tidy-2.webp" width="480" height="1039" loading="lazy" alt="所有物品都放好的画面"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/tour-icon.webp" width="136" height="136" alt=""><div><h3>Doodle Docent</h3><p>iPhone应用</p></div></div>
+      <p>把孩子画的画挂进屏幕里用毯子搭的帐篷，由孩子带着角色在画作之间边走边亲自讲解。角色走过的路线、孩子指过的地方和讲解的声音，都会原样留在一段视频里。担任讲解员的角色也由孩子自己打扮。</p>
+      <p class="wait">游戏已经做完，正在测试，还没有在应用商店上架。</p></div>
+    <div class="shots"><img src="img/tour-1.webp" width="480" height="1039" loading="lazy" alt="毯子帐篷里挂着孩子画作的画面"><img src="img/tour-2.webp" width="480" height="1039" loading="lazy" alt="角色用手电筒照着小猫画作的画面"><img src="img/tour-3.webp" width="480" height="1039" loading="lazy" alt="为角色挑选帽子的画面"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/alarm-icon.webp" width="136" height="136" alt=""><div><h3>Shift Alarm</h3><p>iPhone、Apple Watch</p></div></div>
+      <p>只要输入一次排班表，起床闹钟和休息闹钟就会按班次自动设好。班次变了，闹钟也跟着变。这是本频道的第一款应用。应用支持韩语和英语，目前只在韩国和美国的App Store提供。</p>
+      <a class="btn" href="https://apps.apple.com/us/app/id6838400300">在App Store查看</a></div>
+    <div class="shots"><img src="img/alarm-1.webp" width="500" height="1087" loading="lazy" alt="显示今天班次和休息时间的画面"><img src="img/alarm-2.webp" width="500" height="1087" loading="lazy" alt="月度排班日历画面"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/promise-icon.webp" width="136" height="136" alt=""><div><h3>Seed Promise</h3><p>iPhone、iPad游戏</p></div></div>
+      <p>一款像素风冒险游戏：从伊甸园开始，走进圣经故事，解开谜题。全部120章免费，没有内购和广告。</p>
+      <p class="wait">正在等待App Store审核。</p>
+      <p><a href="https://kmhistory159-byte.github.io/seedpromise-site/">查看游戏介绍</a></p></div>
+    <div class="wide"><img src="img/promise.webp" width="1400" height="647" loading="lazy" alt="建造挪亚方舟的游戏场景"></div></div>
+
+  <div class="made"><div><div class="id"><img src="img/play-icon.webp" width="136" height="136" alt=""><div><h3>Seed Playground</h3><p>iPhone游戏</p></div></div>
+      <p>把叠高塔、打节拍、连星光等小游戏放进了同一座花园。</p>
+      <p class="wait">测试版正在完善。</p>
+      <a class="btn" href="/zh/play/#garden">在浏览器里玩</a></div>
+    <div class="shots"><img src="img/play-1.webp" width="480" height="1038" loading="lazy" alt="选择游戏的花园画面"><img src="img/play-2.webp" width="480" height="1038" loading="lazy" alt="叠种子塔的画面"><img src="img/play-3.webp" width="480" height="1038" loading="lazy" alt="节奏游戏画面"></div></div>
+</section>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="wrap" id="ai">
+  <h2>用AI做应用的方法</h2>
+  <p class="lead">这些是我制作Shift Alarm时亲自试过、确实有效的方法。每个方法都附有可以直接复制的提示词。</p>
+  <ul class="learn">
+    <li><a href="/zh/ai.html#plan"><b>先要一份计划书，让AI来提问</b><span>六个一句话的回答，40分钟写出计划书</span></a></li>
+    <li><a href="/zh/ai.html#risk"><b>最担心的事，先小规模测试</b><span>设了2,297个闹钟的测试应用</span></a></li>
+    <li><a href="/zh/ai.html#fail"><b>先写下怎样算失败</b><span>为什么先做计算，后做画面</span></a></li>
+    <li><a href="/zh/ai.html#review"><b>检查交给新对话</b><span>编写代码的AI漏掉的八个问题</span></a></li>
+    <li><a href="/zh/ai.html#unsure"><b>不确定就问，不要直接填</b><span>读取照片：姓名100%，位置73%</span></a></li>
+    <li><a href="/zh/ai.html#proof"><b>听到“好了”，就要问依据</b><span>为什么闹钟响了也没有记为成功</span></a></li>
+    <li><a href="/zh/ai.html#cost"><b>一共花了多少钱</b><span>AI订阅费和Apple开发者费用</span></a></li>
+  </ul>
+</section>
+<div class="tape" aria-hidden="true"></div>
+<footer class="wrap"><p>有问题，或有希望我制作的应用，请写在 <a href="https://www.youtube.com/@교대근무개발실">YouTube评论</a>里。</p>
+  <p>本网站不收集姓名、联系方式和位置，只统计地图的下载次数。</p></footer>
+</body></html>

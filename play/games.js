@@ -1,0 +1,2 @@
+// tools/games.py가 만든다. 받는 크기·풀었을 때 크기·판 번호
+window.GAMES = {"engine": {"size": 10054758, "raw": 39514754, "v": "2862a06f11"}, "rugs": {"size": 1537924, "raw": 1663072, "v": "7620a9b603", "name": "\ubd88 \ub044\uace0 \uae4c\uce58\ubc1c"}, "tidy": {"size": 1090396, "raw": 1150280, "v": "ea4d1c49eb", "name": "\ubc29 \uc815\ub9ac \ud37c\uc990"}, "garden": {"size": 6662530, "raw": 6919340, "v": "52219f74b0", "name": "\uc528\uc557 \ub180\uc774\ud130"}};

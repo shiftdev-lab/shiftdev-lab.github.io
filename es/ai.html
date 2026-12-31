@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" data-shift="day">
+<head>
+<meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo crear una app con IA | Laboratorio por Turnos</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/es/ai.html"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/ai.html"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/ai.html"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/ai.html"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/ai.html"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/ai.html"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/ai.html"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/ai.html"><!--/alt-->
+<meta name="description" content="Métodos con IA que funcionaron a alguien que trabaja por turnos y no sabe programar, con textos para copiar">
+<link rel="icon" href="img/banjang-icon.png"><link rel="apple-touch-icon" href="img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="Laboratorio por Turnos"><meta name="application-name" content="Laboratorio por Turnos"><link rel="stylesheet" href="style.css">
+<script src="config.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<div class="wrap"><div class="top"><a class="name" href="/es/">Laboratorio por Turnos</a>
+  <nav aria-label="Menú"><a href="/es/#made">Apps y juegos</a><a href="/es/ai.html" aria-current="page">Usar la IA</a><a href="/es/play/">Jugar</a><a href="/es/map/">Mapa 3D</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a><!--lang--><details class="lang"><summary>Español</summary><div><a href="/ai.html" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/ai.html" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/ai.html" data-lang="es" lang="es" hreflang="es" aria-current=true>Español</a><a href="/ru/ai.html" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/ai.html" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/ai.html" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></nav></div></div>
+<div class="tape" aria-hidden="true"></div>
+<div class="wrap guidehead"><h1>Cómo crear una app con IA</h1>
+<p class="lead">Nunca aprendí a programar. Le pido las cosas con palabras normales a una herramienta de IA para programar (Claude Code), pruebo lo que hace y le digo qué corregir. Estos son los métodos que me ayudaron a llevar Shift Alarm al App Store, en el orden en que los usé.</p></div>
+<div class="wrap guide">
+<aside><nav aria-label="Índice"><a href="/es/ai.html#plan">Pide un plan y deja que te pregunte</a><a href="/es/ai.html#risk">Prueba primero lo que más te preocupa, en pequeño</a><a href="/es/ai.html#fail">Escribe primero qué sería un fracaso</a><a href="/es/ai.html#review">Encarga la revisión a un chat nuevo</a><a href="/es/ai.html#unsure">Si duda, que pregunte en vez de rellenar</a><a href="/es/ai.html#proof">Cuando diga «listo», pide pruebas</a><a href="/es/ai.html#cost">Lo que ha costado</a></nav></aside>
+<main>
+<article id="plan"><h2>Pide un plan y deja que te pregunte</h2>
+<p>No empecé con «hazme una app»: pedí un plan. En vez de escribirlo enseguida, la IA me hizo seis preguntas y contesté a cada una en una línea: para quién es la app, cómo se introducen los turnos, qué es gratis y qué es de pago. El plan tardó unos 40 minutos.</p>
+<p>También decidimos qué dejar fuera. Compartir turnos con otras personas requiere un servidor y cuentas, así que no entró en la primera versión.</p>
+<div class="ask"><h3>Prueba a pedirlo así</h3><blockquote>Quiero crear [la app que tienes en mente]. No la hagas todavía: primero escribe un plan.
+Antes de escribirlo, pregúntame lo que necesites saber, una pregunta cada vez.
+Indica también qué funciones conviene dejar fuera de la primera versión y por qué.</blockquote><button class="plain" type="button" data-copy>Copiar el texto</button></div>
+<p><a href="https://www.youtube.com/watch?v=TD4mzThW3Ss">Vídeo (en coreano): Pedí a la IA el plan de una app y empezó por preguntarme</a></p></article>
+
+<article id="risk"><h2>Prueba primero lo que más te preocupa, en pequeño</h2>
+<p>Un buen plan no sirve de nada si el iPhone no llega a sonar. Por eso lo primero fue una app de prueba con unos pocos botones. Solo miré dos cosas: si la alarma suena con la app cerrada y cuántas se pueden poner. Admitió 2.297.</p>
+<p>Pagué el programa de desarrolladores de Apple, 129.000 wones al año en Corea, solo después de superar esta prueba. Con una cuenta gratuita de Apple también puedes instalar una app en tu propio iPhone.</p>
+<div class="ask"><h3>Prueba a pedirlo así</h3><blockquote>Elige la única cosa de este plan que, si falla, hace inútil todo lo demás.
+Haz una app mínima, de usar y tirar, que pruebe solo eso.
+Antes, escribe qué debo ver para darla por superada.</blockquote><button class="plain" type="button" data-copy>Copiar el texto</button></div>
+<p><a href="https://www.youtube.com/watch?v=2l_6No3zOxI">Vídeo (en coreano): ¿Cuántas alarmas caben en un iPhone? Probé con 2.297</a></p></article>
+
+<article id="fail"><h2>Escribe primero qué sería un fracaso</h2>
+<p>El plan nombra lo peor que puede pasar: que una alarma no suene cuando debe. Por eso hicimos la parte que calcula las horas antes que las pantallas, con pruebas que muestran los errores al momento.</p>
+<p>Si un turno empieza a las 0:30, la alarma de una hora antes debe sonar a las 23:30 del día anterior. Describo uno a uno los casos confusos como este y la IA los convierte en pruebas. No sé leer código, pero nadie conoce estos casos mejor que yo.</p>
+<div class="ask"><h3>Prueba a pedirlo así</h3><blockquote>Lo que nunca debe pasar en esta app es [lo peor que puede pasar].
+Antes de las pantallas, haz la parte de los cálculos, con pruebas que comprueben que eso no ocurre.
+Busca tú los casos confusos y pregúntame cuál es la respuesta correcta.</blockquote><button class="plain" type="button" data-copy>Copiar el texto</button></div>
+<p><a href="https://www.youtube.com/watch?v=OU10rUQt21Q">Vídeo (en coreano): Primero la estructura, después las pantallas</a></p></article>
+
+<article id="review"><h2>Encarga la revisión a un chat nuevo</h2>
+<p>La IA que escribió el código suele pasar por alto lo mismo dos veces. Por eso abrí un chat nuevo, que no sabía nada del anterior, y le pedí solo una revisión. También le dije dónde mirar: turnos que cruzan la medianoche, alarmas que ya han pasado.</p>
+<p>Encontró ocho fallos. Algunos días la alarma para despertarme sonaba un día antes y el día correcto se quedaba sin ella. Antes de cada corrección, le pedí una prueba que reprodujera el fallo.</p>
+<div class="ask"><h3>Prueba a pedirlo así en un chat nuevo</h3><blockquote>Revisa el código de esta carpeta como si lo vieras por primera vez. No corrijas nada: solo busca problemas.
+Mira sobre todo [dos o tres situaciones que te preocupan].
+De cada problema, explica con palabras sencillas cuándo ocurre y qué sale mal, empezando por lo más grave.</blockquote><button class="plain" type="button" data-copy>Copiar el texto</button></div>
+<p><a href="https://www.youtube.com/shorts/mSmgUWl8-kg">Short (en coreano): Ocho agujeros en el cálculo de alarmas</a></p></article>
+
+<article id="unsure"><h2>Si duda, que pregunte en vez de rellenar</h2>
+<p>Cuando la IA leyó una foto de los turnos, acertó los 131 nombres, pero solo el 73 % de las posiciones al reducir la foto. Los datos se habían corrido a la columna de al lado. Un turno equivocado en el calendario es más peligroso que un hueco.</p>
+<p>Por eso los días dudosos quedan con un signo de interrogación, y el calendario y las alarmas no cambian hasta que yo confirme. Si tu app usa datos leídos por IA, fija primero esta regla.</p>
+<div class="ask"><h3>Prueba a pedirlo así</h3><blockquote>No rellenes a ojo los valores dudosos: márcalos como «por comprobar».
+No cambies lo guardado hasta que yo confirme en la vista previa.
+Cuenta por separado los aciertos, los errores y lo que dijiste no saber.</blockquote><button class="plain" type="button" data-copy>Copiar el texto</button></div>
+<p><a href="https://www.youtube.com/watch?v=pHYdLqSxO8g">Vídeo (en coreano): Dejé que la IA leyera una foto de mis turnos</a></p></article>
+
+<article id="proof"><h2>Cuando diga «listo», pide pruebas</h2>
+<p>Cuando sonó la primera alarma en mi iPhone, no la anoté como un éxito. No podía saber si la siguiente se había puesto sola o porque yo había abierto la app. Así que pedí que se registrara cuándo y por qué se ponía cada alarma, y repetí la prueba.</p>
+<p>Que aparezca una pantalla no significa que funcione. Pregunta qué ha visto para decir «listo» y saldrá a la luz lo que no se comprobó.</p>
+<div class="ask"><h3>Prueba a pedirlo así</h3><blockquote>Antes de decir que está listo, ejecútalo de verdad y cuéntame qué has visto.
+Separa lo que has comprobado de lo que no has podido comprobar.
+De lo que no has podido, dime cómo puedo comprobarlo yo.</blockquote><button class="plain" type="button" data-copy>Copiar el texto</button></div>
+<p><a href="https://www.youtube.com/watch?v=o4RbiilUtk0">Vídeo (en coreano): El día que sonó la primera alarma en mi iPhone</a></p></article>
+
+<article id="cost"><h2>Lo que ha costado</h2>
+<ul><li>Suscripción de IA: unos 30.000 wones al mes de mayo a septiembre, y unos 150.000 en octubre y noviembre, al usarla más</li><li>Pagado por la IA hasta noviembre: unos 440.000 wones en total</li><li>Programa de desarrolladores de Apple: 129.000 wones al año</li></ul>
+<p>Usé un Mac mini que ya tenía. Al principio bastó con un plan barato. Puedes subir de plan cuando le pidas cosas varias horas al día.</p>
+<p><a href="https://www.youtube.com/shorts/9momePTWBIc">Short (en coreano): ¿Cuánto cuesta crear una app con IA?</a></p></article>
+</main></div>
+<div class="tape" aria-hidden="true"></div>
+<footer class="wrap"><p>Si te atascas en algo, cuéntamelo en los <a href="https://www.youtube.com/@교대근무개발실">comentarios de YouTube</a>.</p></footer>
+</body></html>

@@ -4,11 +4,11 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>웹에서 하는 게임 | 교대근무 개발실</title>
 <!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/play/"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/play/"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/play/"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/play/"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/play/"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/play/"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/play/"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/play/"><!--/alt-->
-<meta name="description" content="설치하지 않고 브라우저에서 바로 하는 교대근무 개발실의 게임 세 가지">
+<meta name="description" content="설치하지 않고 브라우저에서 바로 하는 교대근무 개발실의 게임 네 가지">
 <link rel="icon" href="../img/banjang-icon.png"><link rel="apple-touch-icon" href="../img/banjang-touch.png"><link rel="stylesheet" href="../style.css">
 <style>
 .gate{padding-bottom:60px}.gate h1{font-size:clamp(2.2rem,6vw,4rem);margin-top:26px;letter-spacing:-.055em}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:32px}
 .games article{background:var(--panel);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column;align-items:flex-start;max-width:none}
 .games img{width:84px;border-radius:19px}.games h2{font-size:1.4em;margin-top:16px}.games p{margin-top:10px}.games small{color:var(--soft);display:block;margin:12px 0 18px;font-size:.88em;line-height:1.6}
 .games .btn{margin-top:auto;width:100%}
@@ -21,6 +21,11 @@
 #load{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:30px;background:#14244b;color:#fff}
 #load[hidden]{display:none}#load img{width:96px;border-radius:22px}#load .bar{width:min(260px,100%);background:#2a3b69}
 @media(min-width:1000px){#stage{justify-content:center}}
+/* 가로 게임: 화면을 넓게 쓰고, 휴대폰을 세워 들면 아래에 돌리라고 알린다 */
+.wide #bar{width:100%}.wide #frame{flex:none;width:min(100%,960px,(100dvh - 44px)*16/9);aspect-ratio:16/9;max-height:none}#turn{display:none;color:#b9c7e4;padding:18px;text-align:center}
+@media(orientation:portrait){.wide{justify-content:center}.wide #bar{position:absolute;top:env(safe-area-inset-top)}}
+@media(orientation:portrait) and (max-width:699px){.wide #turn{display:block}}
+@media(orientation:landscape) and (max-height:500px){#stage.wide{flex-direction:row;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}.wide #bar{width:auto;height:auto;align-self:flex-start;max-width:84px;padding:0}.wide #name{display:none}.wide #frame{flex:1;aspect-ratio:auto;width:auto;height:100dvh}}
 @media(max-width:999px){.games{grid-template-columns:1fr}.games article{display:grid;grid-template-columns:auto 1fr;gap:0 20px}.games img{grid-row:1/3}.games h2{margin-top:0}.games small,.games .btn{grid-column:1/3}}
 @media(max-width:699px){.games img{width:68px;grid-row:1;border-radius:16px}.games h2{align-self:center}.games p{grid-column:1/3}}
 </style>
@@ -29,23 +34,25 @@
 <div class="wrap gate" id="gate">
   <div class="top"><a class="name" href="../">교대근무 개발실</a><nav aria-label="메뉴"><a href="../#made">앱과 게임</a><a href="../ai.html">AI 사용법</a><a href="./" aria-current="page">게임 하기</a><a href="../map/">3D 지도</a><a href="https://www.youtube.com/@교대근무개발실">유튜브</a><!--lang--><details class="lang"><summary>한국어</summary><div><a href="/play/" data-lang="ko" lang="ko" hreflang="ko" aria-current=true>한국어</a><a href="/en/play/" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/play/" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/play/" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/play/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/play/" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></nav></div>
   <h1>웹에서 하는 게임</h1>
-  <p class="lead">최근에 만든 게임 세 가지를 설치하지 않고 바로 할 수 있습니다. 시험판이라 아직 다듬는 중입니다.</p>
+  <p class="lead">최근에 만든 게임 네 가지를 설치하지 않고 바로 할 수 있습니다. 시험판이라 아직 다듬는 중입니다.</p>
   <div class="games">
     <article><img src="../img/rugs-icon.webp" width="136" height="136" alt=""><h2>불 끄고 까치발</h2><p>아기를 재운 방에 깔개로 조용한 길을 만들고, 불을 끈 뒤 기억해서 나가는 퍼즐입니다.</p><small>216판. 한국어와 영어로 나옵니다.</small><a class="btn" href="#rugs">게임 시작</a></article>
     <article><img src="../img/tidy-icon.webp" width="136" height="136" alt=""><h2>방 정리 퍼즐</h2><p>단서를 읽고 우산, 화분, 시계 같은 물건을 알맞은 자리에 놓는 추리 퍼즐입니다.</p><small>10판과 연습. 이름은 정하는 중이고, 한국어로만 나옵니다.</small><a class="btn" href="#tidy">게임 시작</a></article>
     <article><img src="../img/play-icon.webp" width="136" height="136" alt=""><h2>씨앗 놀이터</h2><p>탑 쌓기, 장단 맞추기, 투호처럼 짧게 즐기는 놀이 열두 가지를 정원에 모았습니다.</p><small>친구 기능은 앱에만 있습니다. 한국어로만 나옵니다.</small><a class="btn" href="#garden">게임 시작</a></article>
+    <article><img src="../img/promise-icon.webp" width="136" height="136" alt=""><h2>씨앗의 약속 (맛보기)</h2><p>에덴동산에서 시작하는 성경 이야기를 직접 걸으며 수수께끼를 푸는 도트 그림 모험입니다.</p><small>전체 120장 가운데 프롤로그부터 3장 노아의 방주까지. 한국어, 영어, 러시아어로 나옵니다.</small><a class="btn" href="#seed">게임 시작</a></article>
   </div>
-  <ul class="note"><li>처음 할 때 11~17MB를 받습니다. 한 번 받은 것은 기기에 남겨 두고 다시 씁니다.</li><li>기록은 지금 쓰는 브라우저에만 저장합니다. 방문 기록을 지우면 게임 기록도 지워질 수 있습니다.</li><li>소리는 화면을 한 번 누른 뒤부터 납니다. 아이폰에서 소리가 안 나면 무음 모드를 꺼 보세요.</li></ul>
-  <p class="src">Godot Engine으로 만들었습니다(<a href="license/godot-license.txt">MIT 사용 허락서 전문</a>, <a href="license/godot-copyright.txt">함께 들어 있는 다른 프로그램의 고지문</a>). 글꼴은 Noto Sans KR(<a href="license/noto-sans-kr-ofl.txt">© Adobe, SIL OFL 1.1</a>)과 갈무리(<a href="license/galmuri-ofl.txt">© 이민서, SIL OFL 1.1</a>)를 쓰는 글자만 남겨 넣었습니다.</p>
+  <ul class="note"><li>처음 할 때 8~14MB를 받습니다. 한 번 받은 것은 기기에 남겨 두고 다시 씁니다.</li><li>기록은 지금 쓰는 브라우저에만 저장합니다. 방문 기록을 지우면 게임 기록도 지워질 수 있습니다.</li><li>소리는 화면을 한 번 누른 뒤부터 납니다. 아이폰에서 소리가 안 나면 무음 모드를 꺼 보세요.</li></ul>
+  <p class="src">Godot Engine으로 만들었습니다(<a href="license/godot-license.txt">MIT 사용 허락서 전문</a>, <a href="license/godot-copyright.txt">함께 들어 있는 다른 프로그램의 고지문</a>). 글꼴은 Noto Sans KR(<a href="license/noto-sans-kr-ofl.txt">© Adobe, SIL OFL 1.1</a>), 갈무리(<a href="license/galmuri-ofl.txt">© 이민서, SIL OFL 1.1</a>), 네오둥근모(<a href="license/neodgm-ofl.txt">© Eunbin Jeong, SIL OFL 1.1</a>)를 쓰는 글자만 남겨 넣었습니다. 받은 파일은 <a href="license/brotli-dec-wasm.txt">brotli-dec-wasm (MIT)</a>으로 풉니다.</p>
 </div>
 <div id="stage"><div id="bar"><a id="out" href="./">‹ 게임 목록</a><span id="name"></span></div><div id="frame"><canvas id="canvas" tabindex="0">이 브라우저에서는 게임을 열 수 없습니다.</canvas>
-  <div id="load"><img id="pic" alt=""><p id="msg" role="status"></p><div class="bar" id="pbar"><i></i></div><button class="btn" id="again" type="button" hidden>다시 받기</button></div></div></div>
+  <div id="load"><img id="pic" alt=""><p id="msg" role="status"></p><div class="bar" id="pbar"><i></i></div><button class="btn" id="again" type="button" hidden>다시 받기</button></div></div><p id="turn">휴대폰을 옆으로 돌리면 크게 보입니다.</p></div>
 <script src="games.js"></script><script src="g/index.js"></script>
 <script type="module">
 import "../site.js";
-const G = window.GAMES, $ = (q) => document.querySelector(q), msg = $("#msg"), KEY = "play-1", cv = $("#canvas"), IDS = ["rugs", "tidy", "garden"];
+const G = window.GAMES, $ = (q) => document.querySelector(q), msg = $("#msg"), KEY = "play-1", cv = $("#canvas"), IDS = ["rugs", "tidy", "garden", "seed"], WIDE = ["seed"];
 const store = "caches" in window ? caches : null, mb = (n) => (n / 1e6).toFixed(0);
-const size = () => { const r = $("#frame").getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), w = Math.round(r.width * k), h = Math.round(r.height * k); if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; } };
+// 가로 게임은 640×360을 정수배로 키워 그리므로, 화면에 가장 가까운 정수배로 그린 뒤 맞춰 보인다.
+const size = () => { const r = $("#frame").getBoundingClientRect(), d = devicePixelRatio || 1, u = Math.min(r.width / 640, r.height / 360), k = $("#stage").classList.contains("wide") ? Math.max(1, Math.round(u * d)) / u : Math.min(d, 2), w = Math.ceil(r.width * k - .01), h = Math.ceil(r.height * k - .01); if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; } };
 // 저장하는 곳을 게임마다 따로 둔다. 한곳에 두면 두 게임을 함께 열었을 때 기록이 서로 지워진다(persistentPaths).
 let busy = false;
 // 받은 파일은 판 번호가 같으면 다시 받지 않는다. 옛 판은 지운다.
@@ -55,22 +62,30 @@ async function take(file, i, step) {
   const r = await fetch(url); if (!r.ok) throw new Error("net");
   const parts = [], rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); step(value.length); }
   const b = new Blob(parts); if (b.size !== i.size) throw new Error("net");
-  try { for (const k of await c.keys()) if (new URL(k.url).pathname.endsWith("/" + file)) await c.delete(k); await c.put(url, new Response(b)); } catch {} return b;
+  try { for (const k of await c.keys()) if (new URL(k.url).pathname.includes("/" + file.replace(/\.\w+$/, "."))) await c.delete(k); await c.put(url, new Response(b)); } catch {} return b;
+}
+// 엔진은 브로틀리로 줄여 둔다(gzip보다 3MB 작다). 브라우저가 스스로 풀지 못할 수 있어 푸는 프로그램을 함께 받는다.
+async function unbr(blob) {
+  const { default: init, BrotliDecStream } = await import("./g/brotli.js"); await init({ module_or_path: new URL("g/brotli.wasm", document.baseURI) });
+  const dec = new BrotliDecStream(), OUT = 1 << 20;
+  return blob.stream().pipeThrough(new TransformStream({
+    transform(buf, c) { for (;;) { const r = dec.dec(buf, OUT), code = r.code, used = r.input_offset, out = r.buf; r.free(); if (out.length) c.enqueue(out); buf = buf.subarray(used); if (code !== 3) { this.end = code === 1; return; } } },
+    flush(c) { dec.free(); if (!this.end) c.error(new Error("br")); } }));
 }
 async function play(id) {
   if (busy) return; busy = true;
   const card = $(`[href$="#${id}"]`).closest("article"), title = card.querySelector("h2").textContent;
   $("#name").textContent = title; $("#pic").src = card.querySelector("img").src; $("#again").hidden = true; $("#load").hidden = false; $("#pbar").hidden = false;
-  $("#stage").classList.add("on"); document.body.style.overflow = "hidden"; size();
+  $("#stage").classList.toggle("wide", WIDE.includes(id)); $("#stage").classList.add("on"); document.body.style.overflow = "hidden"; size();
   try {
     if (!("DecompressionStream" in window) || Engine.getMissingFeatures({ threads: false }).length) { msg.textContent = "이 브라우저에서는 열 수 없습니다. 브라우저를 최신 판으로 올린 뒤 다시 열어 주세요."; $("#pbar").hidden = true; return; }
     const all = G.engine.size + G[id].size; let got = 0;
     const step = (n) => { got += n; $("#pbar i").style.width = got / all * 100 + "%"; msg.textContent = `받는 중 ${mb(got)}MB / ${mb(all)}MB`; };
-    const [wasm, pck] = await Promise.all([take("index.wasm.gz", G.engine, step), take(id + ".pck.gz", G[id], step)]);
+    const [wasm, pck] = await Promise.all([take("index.wasm.br", G.engine, step), take(id + ".pck.gz", G[id], step)]);
     msg.textContent = "게임을 여는 중입니다."; await new Promise((r) => setTimeout(r, 60));
     const files = { "g/index.wasm": [wasm, "application/wasm"], [`g/${id}.pck`]: [pck, "application/octet-stream"] }, real = window.fetch;
-    window.fetch = (u, o) => { const p = String(u.url ?? u).split("?")[0], f = Object.keys(files).find((k) => p.endsWith(k)); if (!f) return real(u, o); return Promise.resolve(new Response(files[f][0].stream().pipeThrough(new DecompressionStream("gzip")), { headers: { "Content-Type": files[f][1] } })); };
-    const lang = document.documentElement.lang === "ko" ? "ko" : "en";
+    window.fetch = (u, o) => { const p = String(u.url ?? u).split("?")[0], f = Object.keys(files).find((k) => p.endsWith(k)); if (!f) return real(u, o); return (f.endsWith(".wasm") ? unbr(files[f][0]) : Promise.resolve(files[f][0].stream().pipeThrough(new DecompressionStream("gzip")))).then((s) => new Response(s, { headers: { "Content-Type": files[f][1] } })); };
+    const lang = document.documentElement.lang === "ko" ? "ko" : id === "seed" && document.documentElement.lang === "ru" ? "ru" : "en";
     await new Engine({ executable: "g/index", mainPack: `g/${id}.pck`, canvas: cv, canvasResizePolicy: 0, focusCanvas: true, args: ["--language", lang], persistentPaths: ["/userfs/godot/app_userdata/" + G[id].name], fileSizes: { "g/index.wasm": G.engine.raw, [`g/${id}.pck`]: G[id].raw } }).startGame();
     window.fetch = real; new ResizeObserver(size).observe($("#frame")); size();
     $("#load").hidden = true; $("#gate").hidden = true; document.body.dataset.ready = id;

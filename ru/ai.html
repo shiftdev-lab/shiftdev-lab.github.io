@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как создать приложение с помощью ИИ | Сменная лаборатория</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/ru/ai.html"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/ai.html"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/ai.html"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/ai.html"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/ai.html"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/ai.html"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/ai.html"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/ai.html"><!--/alt-->
+<meta name="description" content="Методы работы с ИИ, которые помогли выпустить приложение без знания программирования, и готовые запросы">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0c1226" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/banjang-icon.png"><link rel="apple-touch-icon" href="img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="Сменная лаборатория"><meta name="application-name" content="Сменная лаборатория"><link rel="stylesheet" href="style.css"><script src="view.js"></script>
+<script src="config.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="/ru/ai.html#main">Перейти к содержанию</a>
+<header class="top"><div class="row"><a class="name" href="/ru/">Сменная лаборатория</a><div class="util"><!--lang--><details class="pop lang"><summary>Русский</summary><div><a href="/ai.html" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/ai.html" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/ai.html" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/ai.html" data-lang="ru" lang="ru" hreflang="ru" aria-current=true>Русский</a><a href="/zh/ai.html" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/ai.html" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></div></div>
+  <nav aria-label="Меню"><a href="/ru/#made">Приложения и игры</a><a href="/ru/ai.html" aria-current="page">Работа с ИИ</a><a href="/ru/play/">Игры</a><a href="/ru/map/">3D-карта</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a></nav></header>
+<div class="wrap guidehead" id="main"><p class="crumb"><a href="/ru/">Сменная лаборатория</a><span aria-current="page">Работа с ИИ</span></p><h1>Как создать приложение с помощью ИИ</h1>
+<p class="lead">Я не умею программировать. Я обычными словами прошу ИИ-инструмент для кода (Claude Code), пробую результат и говорю, что исправить. Вот методы, которые помогли довести Shift Alarm до App Store, в том порядке, в каком они пригодились.</p></div>
+<div class="wrap guide">
+<aside><nav aria-label="Содержание"><a href="/ru/ai.html#plan">Попросите план, и пусть ИИ задаёт вопросы</a><a href="/ru/ai.html#risk">Сначала проверьте в малом то, что тревожит больше всего</a><a href="/ru/ai.html#fail">Сначала запишите, что считать провалом</a><a href="/ru/ai.html#review">Проверку поручите новому чату</a><a href="/ru/ai.html#unsure">Не уверен — пусть спросит, а не вписывает</a><a href="/ru/ai.html#proof">На слово «готово» просите доказательства</a><a href="/ru/ai.html#cost">Сколько это стоило</a></nav></aside>
+<main>
+<article id="plan"><h2>Попросите план, и пусть ИИ задаёт вопросы</h2>
+<p>Я не начинаю со слов «сделай приложение», а прошу план. ИИ не стал писать сразу, а задал шесть вопросов, и на каждый хватило одной строки: для кого приложение, как вводить график, что бесплатно, а что платно. План был готов примерно за 40 минут.</p>
+<p>Тогда же стало ясно, что убрать. Для обмена сменами с другими нужны сервер и учётные записи, поэтому в первую версию это не вошло.</p>
+<div class="ask"><h3>Попробуйте попросить так</h3><blockquote>Я хочу создать [ваша идея приложения]. Пока не делай его, сначала напиши план.
+Прежде чем писать, спроси у меня всё, что тебе нужно знать, по одному вопросу за раз.
+Напиши также, какие функции лучше не включать в первую версию и почему.</blockquote><button class="plain" type="button" data-copy>Скопировать запрос</button></div>
+<p><a href="https://www.youtube.com/watch?v=TD4mzThW3Ss">Видео (на корейском): ИИ получил задание написать план и начал с вопросов</a></p></article>
+
+<article id="risk"><h2>Сначала проверьте в малом то, что тревожит больше всего</h2>
+<p>Хороший план бесполезен, если iPhone не зазвонит. Поэтому первым появилось тестовое приложение с несколькими кнопками. Проверялись только две вещи: звонит ли будильник при закрытом приложении и сколько их можно поставить. Поместилось 2297.</p>
+<p>Участие в программе разработчиков Apple, 129 000 вон в год в Корее, оплачено только после этой проверки. С бесплатной учётной записью Apple тоже можно установить приложение на свой iPhone.</p>
+<div class="ask"><h3>Попробуйте попросить так</h3><blockquote>Выбери в этом плане одну вещь, без которой всё остальное теряет смысл.
+Сделай крошечное одноразовое приложение, которое проверяет только её.
+Сначала напиши, что должно быть видно, если проверка пройдена.</blockquote><button class="plain" type="button" data-copy>Скопировать запрос</button></div>
+<p><a href="https://www.youtube.com/watch?v=2l_6No3zOxI">Видео (на корейском): Сколько будильников поместится в iPhone? Проверка на 2297</a></p></article>
+
+<article id="fail"><h2>Сначала запишите, что считать провалом</h2>
+<p>В плане записано самое плохое, что может случиться: будильник не звонит, когда должен. Поэтому расчёт времени сделан раньше экранов, а тесты сразу показывают ошибки.</p>
+<p>Если смена начинается в 0:30, будильник за час до неё должен звонить в 23:30 накануне. Я по одному описываю такие запутанные случаи, а ИИ превращает их в тесты. Код я не читаю, зато эти случаи знаю лучше всех.</p>
+<div class="ask"><h3>Попробуйте попросить так</h3><blockquote>В этом приложении ни в коем случае не должно случиться следующее: [самое плохое].
+До экранов сделай часть с расчётами и добавь тесты, которые проверяют, что этого не происходит.
+Сам найди запутанные случаи и спроси у меня правильный ответ.</blockquote><button class="plain" type="button" data-copy>Скопировать запрос</button></div>
+<p><a href="https://www.youtube.com/watch?v=OU10rUQt21Q">Видео (на корейском): Сначала каркас, потом экраны</a></p></article>
+
+<article id="review"><h2>Проверку поручите новому чату</h2>
+<p>ИИ, который написал код, легко пропускает одно и то же дважды. Поэтому проверку получил новый чат, который ничего не знал о прежнем разговоре. Ему были названы и важные места: смены через полночь, уже прошедшие будильники.</p>
+<p>Нашлось восемь ошибок. В некоторые дни будильник звонил на сутки раньше, а в нужный день его не было. Перед каждым исправлением ИИ сначала писал тест, который повторял ошибку.</p>
+<div class="ask"><h3>Попробуйте попросить так в новом чате</h3><blockquote>Проверь код в этой папке так, будто видишь его впервые. Ничего не исправляй, только найди ошибки.
+Обязательно проверь [две-три ситуации, которые вас тревожат].
+О каждой ошибке напиши простыми словами, когда она возникает и что идёт не так. Начни с самых серьёзных.</blockquote><button class="plain" type="button" data-copy>Скопировать запрос</button></div>
+<p><a href="https://www.youtube.com/shorts/mSmgUWl8-kg">Shorts (на корейском): Восемь дыр в расчёте будильников</a></p></article>
+
+<article id="unsure"><h2>Не уверен — пусть спросит, а не вписывает</h2>
+<p>На фото графика ИИ верно прочитал все 131 имя, но на уменьшенном фото верно определил лишь 73 % мест: записи сдвинулись в соседний столбец. Неверная смена в календаре опаснее пустой клетки.</p>
+<p>Поэтому дни, в которых ИИ не уверен, остаются со знаком вопроса, а календарь и будильники не меняются без моего подтверждения. Если приложение использует данные, прочитанные ИИ, задайте это правило первым.</p>
+<div class="ask"><h3>Попробуйте попросить так</h3><blockquote>Не угадывай значения, в которых не уверен. Помечай их «нужно проверить».
+Не меняй сохранённые данные, пока я не нажму подтверждение в предпросмотре.
+Отдельно посчитай, что верно, что неверно и о чём было сказано «не знаю».</blockquote><button class="plain" type="button" data-copy>Скопировать запрос</button></div>
+<p><a href="https://www.youtube.com/watch?v=pHYdLqSxO8g">Видео (на корейском): ИИ читает фото моего графика</a></p></article>
+
+<article id="proof"><h2>На слово «готово» просите доказательства</h2>
+<p>Когда на моём iPhone впервые зазвонил будильник, это ещё не было записано как успех. Было неясно, поставился ли следующий будильник сам или потому, что приложение было открыто. Поэтому появился журнал: когда и почему поставлен каждый будильник. Затем проверка повторилась.</p>
+<p>Экран, который появился, и функция, которая работает, — разные вещи. Спросите, что ИИ увидел, прежде чем сказать «готово», и станет ясно, что не проверено.</p>
+<div class="ask"><h3>Попробуйте попросить так</h3><blockquote>Прежде чем говорить, что всё готово, запусти это и расскажи, что ты увидел.
+Отдельно перечисли, что проверено, а что проверить не удалось.
+О том, что не удалось, напиши, как мне это проверить.</blockquote><button class="plain" type="button" data-copy>Скопировать запрос</button></div>
+<p><a href="https://www.youtube.com/watch?v=o4RbiilUtk0">Видео (на корейском): День, когда на моём iPhone зазвонил первый будильник</a></p></article>
+
+<article id="cost"><h2>Сколько это стоило</h2>
+<ul><li>Подписка на ИИ: около 30 000 вон в месяц с мая по сентябрь и около 150 000 вон в октябре и ноябре, когда запросов стало больше</li><li>Всего за ИИ по ноябрь: около 440 000 вон</li><li>Программа разработчиков Apple: 129 000 вон в год</li></ul>
+<p>Mac mini уже был. Сначала хватало дешёвого тарифа. Перейти на более дорогой можно, когда вы станете работать с ИИ по несколько часов каждый день.</p>
+<p><a href="https://www.youtube.com/shorts/9momePTWBIc">Shorts (на корейском): Сколько стоит создать приложение с помощью ИИ?</a></p></article>
+</main></div>
+<footer class="wrap"><p>Если что-то не получается, напишите в <a href="https://www.youtube.com/@교대근무개발실">комментарии на YouTube</a>.</p></footer>
+</body></html>

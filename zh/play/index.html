@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><base href="/play/"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>在浏览器里玩的游戏 | Shift Worker Dev Lab</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/zh/play/"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/play/"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/play/"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/play/"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/play/"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/play/"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/play/"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/play/"><!--/alt-->
+<meta name="description" content="Shift Worker Dev Lab的四款游戏，无需安装，在浏览器里直接玩">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0c1226" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../img/banjang-icon.png"><link rel="apple-touch-icon" href="../img/banjang-touch.png"><link rel="stylesheet" href="../style.css"><script src="../view.js"></script>
+<style>
+.gate{padding-bottom:64px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}
+.games article{background:var(--panel);border-radius:24px;padding:30px;display:flex;flex-direction:column;align-items:flex-start;max-width:none}
+.games img{width:72px;border-radius:16px}.games h2{font-size:1.41rem;margin-top:16px}.games p{margin-top:10px}.games small{color:var(--soft);display:block;margin:12px 0 20px;font-size:.88rem;line-height:1.6}
+.games .btn{margin-top:auto;width:100%}
+.note{margin-top:36px;padding-left:1.2em;max-width:44em}.note li+li{margin-top:6px}.src{font-size:.88rem;margin-top:32px;max-width:52em;color:var(--soft)}
+#stage{position:fixed;inset:0;background:#0f1830;display:none;flex-direction:column;align-items:center;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#stage.on{display:flex}#bar{width:min(100%,480px);display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 6px;flex:none}
+#out{color:#fff;font-size:15px;text-decoration:none;padding:10px}#name{color:#b9c7e4;font-size:14px;padding:10px}
+#frame{flex:1;min-height:0;width:min(100%,480px);max-height:1040px;position:relative;background:#14244b;overflow:hidden}
+#canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:30px;background:#14244b;color:#fff}
+#load[hidden]{display:none}#load img{width:96px;border-radius:22px}#load .bar{width:min(260px,100%);background:#2a3b69}
+@media(min-width:1000px){#stage{justify-content:center}}
+/* landscape games: use the full width; hint to rotate on a phone held upright */
+.wide #bar{width:100%}.wide #frame{flex:none;width:min(100%,960px,(100dvh - 44px)*16/9);aspect-ratio:16/9;max-height:none}#turn{display:none;color:#b9c7e4;padding:18px;text-align:center}
+@media(orientation:portrait){.wide{justify-content:center}.wide #bar{position:absolute;top:env(safe-area-inset-top)}}
+@media(orientation:portrait) and (max-width:699px){.wide #turn{display:block}}
+@media(orientation:landscape) and (max-height:500px){#stage.wide{flex-direction:row;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}.wide #bar{width:auto;height:auto;align-self:flex-start;max-width:84px;padding:0}.wide #name{display:none}.wide #frame{flex:1;aspect-ratio:auto;width:auto;height:100dvh}}
+@media(max-width:999px){.games{grid-template-columns:1fr}.games article{display:grid;grid-template-columns:auto 1fr;gap:0 20px}.games img{grid-row:1/3}.games h2{margin-top:0}.games small,.games .btn{grid-column:1/3}}
+@media(max-width:699px){.games img{width:68px;grid-row:1;border-radius:16px}.games h2{align-self:center}.games p{grid-column:1/3}}
+</style>
+</head>
+<body>
+<div id="gate">
+<a class="skip" href="/zh/play/#main">跳到正文</a>
+<header class="top"><div class="row"><a class="name" href="/zh/">倒班开发室</a><div class="util"><!--lang--><details class="pop lang"><summary>中文</summary><div><a href="/play/" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/play/" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/play/" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/play/" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/play/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans" aria-current=true>中文</a><a href="/ja/play/" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></div></div>
+  <nav aria-label="菜单"><a href="/zh/#made">应用和游戏</a><a href="/zh/ai.html">AI用法</a><a href="/zh/play/" aria-current="page">玩游戏</a><a href="/zh/map/">3D地图</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a></nav></header>
+<div class="wrap gate" id="main">
+  <p class="crumb"><a href="/zh/">倒班开发室</a><span aria-current="page">玩游戏</span></p>
+  <h1>在浏览器里玩的游戏</h1>
+  <p class="lead">最近做的四款游戏，无需安装，打开就能玩。目前是测试版，还在完善。</p>
+  <div class="games">
+    <article><img src="../img/rugs-icon.webp" width="136" height="136" alt=""><h2>Rugs Then Dark</h2><p>宝宝睡着了。用小地垫铺出安静的路，关灯后凭记忆走出房间。</p><small>共216关。有英语和韩语。</small><a class="btn" href="/zh/play/#rugs">开始游戏</a></article>
+    <article><img src="../img/tidy-icon.webp" width="136" height="136" alt=""><h2>Leave the Window Empty</h2><p>一款推理解谜游戏：阅读线索，把雨伞、花盆、时钟等物品放到合适的位置。</p><small>200关，另有练习。有英语和韩语。</small><a class="btn" href="/zh/play/#tidy">开始游戏</a></article>
+    <article><img src="../img/play-icon.webp" width="136" height="136" alt=""><h2>Seed Playground</h2><p>花园里有十二款小游戏，比如叠高塔、打节拍、投壶。</p><small>好友功能只在应用里有。只有韩语。</small><a class="btn" href="/zh/play/#garden">开始游戏</a></article>
+    <article><img src="../img/promise-icon.webp" width="136" height="136" alt=""><h2>Promise of the Seed（试玩版）</h2><p>一款像素风冒险游戏：从伊甸园开始，走进圣经故事，解开谜题。</p><small>全部120章中的序章到第3章“挪亚方舟”。有英语、韩语和俄语。</small><a class="btn" href="/zh/play/#seed">开始游戏</a></article>
+  </div>
+  <ul class="note"><li>第一次玩时会下载8～14MB。下载的内容会留在设备上，下次直接使用。</li><li>进度只保存在当前浏览器里。清除浏览数据时，进度也可能被删除。</li><li>点一下画面后才会有声音。如果iPhone没有声音，请关闭静音模式。</li></ul>
+  <p class="src">使用Godot Engine制作（<a href="license/godot-license.txt">MIT许可证全文</a>, <a href="license/godot-copyright.txt">所含其他程序的声明</a>）。字体为Noto Sans KR（<a href="license/noto-sans-kr-ofl.txt">© Adobe, SIL OFL 1.1</a>）和Galmuri（<a href="license/galmuri-ofl.txt">© Lee Minseo, SIL OFL 1.1</a>）、NeoDunggeunmo (<a href="license/neodgm-ofl.txt">© Eunbin Jeong, SIL OFL 1.1</a>)，只保留了用到的字符。解压使 <a href="license/brotli-dec-wasm.txt">brotli-dec-wasm (MIT)</a>。</p>
+</div></div>
+<div id="stage"><div id="bar"><a id="out" href="/zh/play/">‹ 游戏列表</a><span id="name"></span></div><div id="frame"><canvas id="canvas" tabindex="0">此浏览器无法打开游戏。</canvas>
+  <div id="load"><img id="pic" alt=""><p id="msg" role="status"></p><div class="bar" id="pbar"><i></i></div><button class="btn" id="again" type="button" hidden>重新下载</button></div></div><p id="turn">把手机横过来，画面会更大。</p></div>
+<script src="games.js"></script><script src="g/index.js"></script>
+<script type="module">
+import "../site.js";
+let G = window.GAMES; const $ = (q) => document.querySelector(q), msg = $("#msg"), KEY = "play-1", cv = $("#canvas"), IDS = ["rugs", "tidy", "garden", "seed"], WIDE = ["seed"];
+const store = "caches" in window ? caches : null, mb = (n) => (n / 1e6).toFixed(0);
+// 가로 게임은 640×360을 정수배로 키워 그리므로, 화면에 가장 가까운 정수배로 그린 뒤 맞춰 보인다.
+const size = () => { const r = $("#frame").getBoundingClientRect(), d = devicePixelRatio || 1, u = Math.min(r.width / 640, r.height / 360), k = $("#stage").classList.contains("wide") ? Math.max(1, Math.round(u * d)) / u : Math.min(d, 2), w = Math.ceil(r.width * k - .01), h = Math.ceil(r.height * k - .01); if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; } };
+// 저장하는 곳을 게임마다 따로 둔다. 한곳에 두면 두 게임을 함께 열었을 때 기록이 서로 지워진다(persistentPaths).
+let busy = false;
+// 받은 파일은 판 번호가 같으면 다시 받지 않는다. 옛 판은 지운다.
+async function take(file, i, step) {
+  const url = `g/${file}?v=${i.v}`; let c = null; try { c = await store.open(KEY); } catch {}
+  const hit = await c?.match(url); if (hit) { const b = await hit.blob(); if (b.size === i.size) { step(i.size); return b; } }
+  const r = await fetch(url); if (!r.ok) throw new Error("net");
+  const parts = [], rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); step(value.length); }
+  const b = new Blob(parts); if (b.size !== i.size) throw new Error("net");
+  try { for (const k of await c.keys()) if (new URL(k.url).pathname.includes("/" + file.replace(/\.\w+$/, "."))) await c.delete(k); await c.put(url, new Response(b)); } catch {} return b;
+}
+// 엔진은 브로틀리로 줄여 둔다(gzip보다 3MB 작다). 브라우저가 스스로 풀지 못할 수 있어 푸는 프로그램을 함께 받는다.
+async function unbr(blob) {
+  const { default: init, BrotliDecStream } = await import("./g/brotli.js"); await init({ module_or_path: new URL("g/brotli.wasm", document.baseURI) });
+  const dec = new BrotliDecStream(), OUT = 1 << 20;
+  return blob.stream().pipeThrough(new TransformStream({
+    transform(buf, c) { for (;;) { const r = dec.dec(buf, OUT), code = r.code, used = r.input_offset, out = r.buf; r.free(); if (out.length) c.enqueue(out); buf = buf.subarray(used); if (code !== 3) { this.end = code === 1; return; } } },
+    flush(c) { dec.free(); if (!this.end) c.error(new Error("br")); } }));
+}
+async function play(id) {
+  if (busy) return; busy = true;
+  const card = $(`[href$="#${id}"]`).closest("article"), title = card.querySelector("h2").textContent;
+  $("#name").textContent = title; $("#pic").src = card.querySelector("img").src; $("#again").hidden = true; $("#load").hidden = false; $("#pbar").hidden = false;
+  $("#stage").classList.toggle("wide", WIDE.includes(id)); $("#stage").classList.add("on"); document.body.style.overflow = "hidden"; size();
+  try {
+    if (!("DecompressionStream" in window) || Engine.getMissingFeatures({ threads: false }).length) { msg.textContent = "此浏览器无法打开地图。请更新浏览器后再试。"; $("#pbar").hidden = true; return; }
+    // 브라우저가 기억해 둔 옛 목록으로 새 판을 받으면 크기가 달라 열리지 않는다. 열 때마다 목록을 새로 확인한다.
+    try { G = JSON.parse((await (await fetch("games.js", { cache: "no-cache" })).text()).match(/GAMES = (.*);/)[1]); } catch {}
+    const all = G.engine.size + G[id].size; let got = 0;
+    const step = (n) => { got += n; $("#pbar i").style.width = got / all * 100 + "%"; if (busy) msg.textContent = `正在下载 ${mb(got)}MB / ${mb(all)}MB`; };
+    const [wasm, pck] = await Promise.all([take("index.wasm.br", G.engine, step), take(id + ".pck.gz", G[id], step)]);
+    msg.textContent = "正在打开游戏。"; await new Promise((r) => setTimeout(r, 60));
+    const files = { "g/index.wasm": [wasm, "application/wasm"], [`g/${id}.pck`]: [pck, "application/octet-stream"] }, real = window.fetch;
+    window.fetch = (u, o) => { const p = String(u.url ?? u).split("?")[0], f = Object.keys(files).find((k) => p.endsWith(k)); if (!f) return real(u, o); return (f.endsWith(".wasm") ? unbr(files[f][0]) : Promise.resolve(files[f][0].stream().pipeThrough(new DecompressionStream("gzip")))).then((s) => new Response(s, { headers: { "Content-Type": files[f][1] } })); };
+    const lang = document.documentElement.lang === "ko" ? "ko" : id === "seed" && document.documentElement.lang === "ru" ? "ru" : "en";
+    await new Engine({ executable: "g/index", mainPack: `g/${id}.pck`, canvas: cv, canvasResizePolicy: 0, focusCanvas: true, args: ["--language", lang], persistentPaths: ["/userfs/godot/app_userdata/" + G[id].name], fileSizes: { "g/index.wasm": G.engine.raw, [`g/${id}.pck`]: G[id].raw } }).startGame();
+    window.fetch = real; document.title = title; new ResizeObserver(size).observe($("#frame")); size();
+    $("#load").hidden = true; $("#gate").hidden = true; document.body.dataset.ready = id;
+  } catch (e) {
+    console.error(e); $("#pbar").hidden = true; $("#again").hidden = false; busy = false;
+    msg.textContent = e.message === "net" || e instanceof TypeError ? "下载中断。请检查网络连接，然后再按一次。" : "游戏打开失败，请再试一次。";
+  }
+}
+$("#again").onclick = () => location.reload();
+const go = () => { const id = location.hash.slice(1); if (IDS.includes(id)) play(id); else if (busy) location.reload(); };
+addEventListener("hashchange", go); go();
+</script>
+</body></html>

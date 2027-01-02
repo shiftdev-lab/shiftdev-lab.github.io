@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to make an app with AI | Shift Worker Dev Lab</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/en/ai.html"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/ai.html"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/ai.html"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/ai.html"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/ai.html"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/ai.html"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/ai.html"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/ai.html"><!--/alt-->
+<meta name="description" content="AI methods that worked for a shift worker who cannot code, with prompts to copy">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0c1226" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/banjang-icon.png"><link rel="apple-touch-icon" href="img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="Shift Worker Dev Lab"><meta name="application-name" content="Shift Worker Dev Lab"><link rel="stylesheet" href="style.css"><script src="view.js"></script>
+<script src="config.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="/en/ai.html#main">Skip to main content</a>
+<header class="top"><div class="row"><a class="name" href="/en/">Shift Worker Dev Lab</a><div class="util"><!--lang--><details class="pop lang"><summary>English</summary><div><a href="/ai.html" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/ai.html" data-lang="en" lang="en" hreflang="en" aria-current=true>English</a><a href="/es/ai.html" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/ai.html" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/ai.html" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/ai.html" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></div></div>
+  <nav aria-label="Menu"><a href="/en/#made">Apps and games</a><a href="/en/ai.html" aria-current="page">Using AI</a><a href="/en/play/">Play games</a><a href="/en/map/">3D map</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a></nav></header>
+<div class="wrap guidehead" id="main"><p class="crumb"><a href="/en/">Shift Worker Dev Lab</a><span aria-current="page">Using AI</span></p><h1>How to make an app with AI</h1>
+<p class="lead">I never learned to code. I ask an AI coding tool (Claude Code) in plain words, try what it makes, and tell it what to fix. These are the methods that helped me get Shift Alarm onto the App Store, in the order I used them.</p></div>
+<div class="wrap guide">
+<aside><nav aria-label="Contents"><a href="/en/ai.html#plan">Ask for a plan, and let it ask you questions</a><a href="/en/ai.html#risk">Test the biggest worry first, in miniature</a><a href="/en/ai.html#fail">Write down what failure looks like first</a><a href="/en/ai.html#review">Give the review to a new chat</a><a href="/en/ai.html#unsure">If unsure, ask instead of filling it in</a><a href="/en/ai.html#proof">When it says “done”, ask for proof</a><a href="/en/ai.html#cost">What it cost</a></nav></aside>
+<main>
+<article id="plan"><h2>Ask for a plan, and let it ask you questions</h2>
+<p>I did not start with “make me an app”. I asked for a plan. Instead of writing it right away, the AI asked six questions, and I answered each in one line: who the app is for, how a roster gets in, what is free and what is paid. The plan took about 40 minutes.</p>
+<p>We also decided what to leave out. Sharing shifts with others needs a server and accounts, so it was left out of the first version.</p>
+<div class="ask"><h3>Try asking like this</h3><blockquote>I want to make [the app you have in mind]. Don’t build it yet. Write a plan first.
+Before you write, ask me what you need to know, one question at a time.
+Also list features to leave out of the first version, and why.</blockquote><button class="plain" type="button" data-copy>Copy the prompt</button></div>
+<p><a href="https://www.youtube.com/watch?v=TD4mzThW3Ss">Video (Korean): I asked AI for an app plan, and it asked me questions first</a></p></article>
+
+<article id="risk"><h2>Test the biggest worry first, in miniature</h2>
+<p>A good plan is useless if the iPhone will not actually ring. So the first thing we made was a test app with a few buttons. I checked only two things: does the alarm ring with the app closed, and how many can be set? It took 2,297.</p>
+<p>I paid for the Apple developer program, 129,000 won a year in Korea, only after this test passed. With a free Apple account you can still put an app on your own iPhone.</p>
+<div class="ask"><h3>Try asking like this</h3><blockquote>Pick the one thing in this plan that would make everything else useless if it failed.
+Make a tiny throwaway app that tests only that.
+First, write down what I should see if it passes.</blockquote><button class="plain" type="button" data-copy>Copy the prompt</button></div>
+<p><a href="https://www.youtube.com/watch?v=2l_6No3zOxI">Video (Korean): How many alarms can an iPhone hold? I tried 2,297</a></p></article>
+
+<article id="fail"><h2>Write down what failure looks like first</h2>
+<p>The plan names the worst thing that could happen: an alarm that does not ring when it should. So we built the part that calculates alarm times before any screens, and added tests that show mistakes at once.</p>
+<p>For a shift that starts at 12:30 a.m., the alarm one hour before belongs at 11:30 p.m. the previous day. I describe tricky cases like this one by one, and the AI turns them into tests. I cannot read code, but I know these cases best.</p>
+<div class="ask"><h3>Try asking like this</h3><blockquote>The one thing that must never happen in this app is [the worst thing].
+Before any screens, build the part that does the calculations, with tests that check this never happens.
+Find the confusing cases yourself, and ask me what the right answer is.</blockquote><button class="plain" type="button" data-copy>Copy the prompt</button></div>
+<p><a href="https://www.youtube.com/watch?v=OU10rUQt21Q">Video (Korean): Structure before screens</a></p></article>
+
+<article id="review"><h2>Give the review to a new chat</h2>
+<p>The AI that wrote the code tends to miss the same thing twice. So I opened a new chat that knew nothing about the earlier one and asked only for a review. I also said where to look: shifts that cross midnight, alarms already in the past.</p>
+<p>It found eight problems. On some days the wake-up alarm rang a day early, and the day itself had none. For each fix, I had it first write a test that reproduced the problem.</p>
+<div class="ask"><h3>Try this in a new chat</h3><blockquote>Review the code in this folder as someone seeing it for the first time. Don’t fix anything, just find problems.
+Be sure to check [two or three situations you worry about].
+For each problem, say in plain words when it happens and what goes wrong, worst first.</blockquote><button class="plain" type="button" data-copy>Copy the prompt</button></div>
+<p><a href="https://www.youtube.com/shorts/mSmgUWl8-kg">Short (Korean): Eight holes in the alarm calculations</a></p></article>
+
+<article id="unsure"><h2>If unsure, ask instead of filling it in</h2>
+<p>When the AI read a photo of a roster, it got all 131 names right, but only 73% of the positions when the photo was shrunk. Entries had slipped into the next column. A wrong shift in the calendar is more dangerous than a blank.</p>
+<p>So days it is unsure about stay as question marks, and the calendar and alarms do not change until I confirm. If your app uses values read by AI, set this rule first.</p>
+<div class="ask"><h3>Try asking like this</h3><blockquote>Don’t guess values you are unsure about. Mark them “needs checking”.
+Don’t change saved data until I press confirm in the preview.
+Count separately what you got right, what you got wrong, and what you said you didn’t know.</blockquote><button class="plain" type="button" data-copy>Copy the prompt</button></div>
+<p><a href="https://www.youtube.com/watch?v=pHYdLqSxO8g">Video (Korean): I let AI read a photo of my roster</a></p></article>
+
+<article id="proof"><h2>When it says “done”, ask for proof</h2>
+<p>When the first alarm rang on my iPhone, I did not write it down as a success. I could not tell whether the next alarm had been set by itself or because I had opened the app. So I had the app log when and why it set each alarm, and tested again.</p>
+<p>A screen appearing and a feature working are different things. Ask what it saw before saying “done”, and the unchecked parts come to light.</p>
+<div class="ask"><h3>Try asking like this</h3><blockquote>Before you say it’s done, actually run it and tell me what you saw.
+List what you verified and what you could not verify separately.
+For anything you could not verify, tell me how I can check it.</blockquote><button class="plain" type="button" data-copy>Copy the prompt</button></div>
+<p><a href="https://www.youtube.com/watch?v=o4RbiilUtk0">Video (Korean): The day the first alarm rang on my iPhone</a></p></article>
+
+<article id="cost"><h2>What it cost</h2>
+<ul><li>AI subscription: about 30,000 won a month from May to September, and about 150,000 won in October and November as I used it more</li><li>Paid for AI through November: about 440,000 won in total</li><li>Apple developer program: 129,000 won a year</li></ul>
+<p>I used a Mac mini I already had. A cheap plan was enough at first. You can move up once you are asking it for several hours every day.</p>
+<p><a href="https://www.youtube.com/shorts/9momePTWBIc">Short (Korean): How much does it cost to make an app with AI?</a></p></article>
+</main></div>
+<footer class="wrap"><p>If you get stuck, tell me in the <a href="https://www.youtube.com/@교대근무개발실">YouTube comments</a>.</p></footer>
+</body></html>

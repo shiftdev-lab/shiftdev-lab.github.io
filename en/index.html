@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shift Worker Dev Lab</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/en/"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/"><!--/alt-->
+<meta name="description" content="A shift worker who never learned to code makes apps and games with AI, and shares how it is done.">
+<meta property="og:title" content="Shift Worker Dev Lab"><meta property="og:description" content="How to make apps and games with AI, and the ones made so far"><meta property="og:type" content="website">
+<meta name="theme-color" content="#b5dbff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1b2a5c" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="img/banjang-icon.png"><link rel="apple-touch-icon" href="img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="Shift Worker Dev Lab"><meta name="application-name" content="Shift Worker Dev Lab"><link rel="stylesheet" href="style.css"><script src="view.js"></script>
+<script src="config.js"></script><script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="/en/#main">Skip to main content</a>
+<header class="top"><div class="row"><a class="name" href="/en/">Shift Worker Dev Lab</a><div class="util"><!--lang--><details class="pop lang"><summary>English</summary><div><a href="/" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/" data-lang="en" lang="en" hreflang="en" aria-current=true>English</a><a href="/es/" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></div></div>
+  <nav aria-label="Menu"><a href="/en/#made">Apps and games</a><a href="/en/ai.html">Using AI</a><a href="/en/play/">Play games</a><a href="/en/map/">3D map</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a></nav></header>
+<main class="hero" id="main"><div class="wrap">
+    <div class="say"><h1>Shift Worker<br>Dev Lab</h1>
+      <p>I work shifts and never learned to code. I make apps and games with AI, and share both the methods and the results here.</p>
+      <p class="go"><a class="btn main" href="/en/#made">Apps and games</a><a class="btn quiet" href="/en/ai.html">Using AI</a></p></div>
+    <img class="cat" src="img/banjang.webp" width="640" height="835" alt="The foreman, a cat in a hard hat">
+</div></main>
+
+<section class="wrap">
+  <div class="roster"><header><button type="button" aria-label="Previous month">‹</button><h2>Roster</h2><button type="button" aria-label="Next month">›</button></header>
+      <div class="days"></div>
+      <div class="picked" aria-live="polite"></div>
+      <div class="key"><span class="long">Video day</span><span class="short">Shorts day</span><span>Day off</span></div></div>
+</section>
+
+<section class="wrap" id="made">
+  <h2>Apps and games</h2>
+  <p class="lead">Open what runs in the browser right here, and get the apps from the App Store. For anything not out yet, I note how far along it is.</p>
+  <div class="map">
+    <a href="/en/map/" aria-label="Open Cheongju 3D Walk"><img src="img/map.webp" width="1400" height="860" alt="3D map of downtown Cheongju, seen from above Sangdang-ro"></a>
+    <div><h3>Cheongju 3D Walk</h3>
+      <p>Start in front of City Hall and walk or fly over the whole city of Cheongju, South Korea. The weather follows the real weather in Cheongju.</p>
+      <a class="btn" href="/en/map/">Open the map</a>
+      <div class="meter"><p><b data-n></b><span data-max></span></p><div class="bar"><i></i></div>
+        <small>The map is free, hosted on GitHub. GitHub recommends staying under 100 GB a month, so each download of about <span data-mb></span> MB adds 1 to the count. It starts again from 0 on the 1st of every month.</small></div></div>
+  </div>
+
+  <div class="made" style="--t:#3c62c4"><div><div class="id"><img src="img/rugs-icon.webp" width="136" height="136" alt=""><div><h3>Rugs Then Dark</h3><p>iPhone game</p></div></div>
+      <p>A puzzle game about tiptoeing out of the room where you have just put the baby to sleep. While the light is on, lay small rugs to make a quiet path. Then turn the light off and walk out one step at a time, from memory. There are 216 levels in all.</p>
+      <p class="wait">Waiting for App Store review.</p>
+      <a class="btn" href="/en/play/#rugs">Play in the browser</a></div>
+    <div class="shots"><img src="img/rugs-1.webp" width="480" height="1039" loading="lazy" alt="Baby’s room with the light on and small rugs laid on the floor"><img src="img/rugs-2.webp" width="480" height="1039" loading="lazy" alt="Walking out along the remembered path with the light off"><img src="img/rugs-3.webp" width="480" height="1039" loading="lazy" alt="House screen with one level in each window"></div></div>
+
+  <div class="made" style="--t:#e39a35"><div><div class="id"><img src="img/tidy-icon.webp" width="136" height="136" alt=""><div><h3>Leave the Window Empty</h3><p>iPhone game</p></div></div>
+      <p>A deduction puzzle: read the clues and put things like an umbrella, a potted plant and a clock where they belong.</p>
+      <p class="wait">The test version is being polished.</p>
+      <a class="btn" href="/en/play/#tidy">Play in the browser</a>
+      <p><a href="https://www.youtube.com/watch?v=3Ml-s1Dr-yA">Watch the video on YouTube (in Korean)</a></p></div>
+    <div class="shots"><img src="img/tidy-1.webp" width="480" height="1039" loading="lazy" alt="A room with the things to be put away"><img src="img/tidy-2.webp" width="480" height="1039" loading="lazy" alt="The room with everything in its place"></div></div>
+
+  <div class="made" style="--t:#e0643f"><div><div class="id"><img src="img/tour-icon.webp" width="136" height="136" alt=""><div><h3>Doodle Docent</h3><p>iPhone app</p></div></div>
+      <p>Children hang their own drawings in an on-screen blanket-fort tent, then move from one to the next with a character and introduce each one themselves. The path the character walks, the spots the child points to and their voice are all kept as a single video. They also dress up the character who gives the tour.</p>
+      <p class="wait">Waiting for App Store review.</p></div>
+    <div class="shots"><img src="img/tour-1.webp" width="480" height="1039" loading="lazy" alt="A child’s drawings hanging inside a blanket-fort tent"><img src="img/tour-2.webp" width="480" height="1039" loading="lazy" alt="The character shining a flashlight on a drawing of a cat"><img src="img/tour-3.webp" width="480" height="1039" loading="lazy" alt="Screen for choosing the character’s hat"></div></div>
+
+  <div class="made" style="--t:#7c5be0"><div><div class="id"><img src="img/alarm-icon.webp" width="136" height="136" alt=""><div><h3>Shift Alarm</h3><p>iPhone, Apple Watch</p></div></div>
+      <p>Enter your roster once, and wake-up and break alarms are set to match your shifts. When a shift changes, the alarms change too. This is the channel’s first app. It is on the Korean and US App Stores.</p>
+      <a class="btn" href="https://apps.apple.com/us/app/id6838400300">Get it on the App Store</a></div>
+    <div class="shots"><img src="img/alarm-1.webp" width="500" height="1087" loading="lazy" alt="Screen showing today’s shift and break times"><img src="img/alarm-2.webp" width="500" height="1087" loading="lazy" alt="Monthly shift calendar screen"></div></div>
+
+  <div class="made" style="--t:#5c9c3e"><div><div class="id"><img src="img/promise-icon.webp" width="136" height="136" alt=""><div><h3>Promise of the Seed</h3><p>iPhone and iPad game</p></div></div>
+      <p>A pixel-art adventure where you walk through Bible stories, starting in the garden of Eden, and solve puzzles. All 120 chapters are free, with no purchases and no ads.</p>
+      <p class="wait">Waiting for App Store review.</p>
+      <p><a href="https://kmhistory159-byte.github.io/seedpromise-site/">About the game</a></p>
+      <a class="btn" href="/en/play/#seed">Try the demo in the browser</a></div>
+    <div class="wide"><img src="img/promise.webp" width="1400" height="647" loading="lazy" alt="Game scene of Noah’s ark being built"></div></div>
+
+  <div class="made" style="--t:#1fa3cf"><div><div class="id"><img src="img/play-icon.webp" width="136" height="136" alt=""><div><h3>Seed Playground</h3><p>iPhone game</p></div></div>
+      <p>Short games gathered in one garden: stack a tower, keep the beat, connect the stars.</p>
+      <p class="wait">The test version is being polished.</p>
+      <a class="btn" href="/en/play/#garden">Play in the browser</a></div>
+    <div class="shots"><img src="img/play-1.webp" width="480" height="1038" loading="lazy" alt="Garden screen for choosing a game"><img src="img/play-2.webp" width="480" height="1038" loading="lazy" alt="Seed tower stacking screen"><img src="img/play-3.webp" width="480" height="1038" loading="lazy" alt="Rhythm game screen"></div></div>
+</section>
+
+<section class="wrap" id="ai">
+  <h2>How to make an app with AI</h2>
+  <p class="lead">These methods worked for me while making Shift Alarm. Each comes with a prompt you can copy and use.</p>
+  <ul class="learn">
+    <li><a href="/en/ai.html#plan"><b>Ask for a plan, and let it ask you questions</b><span>Six one-line answers, a plan in 40 minutes</span></a></li>
+    <li><a href="/en/ai.html#risk"><b>Test the biggest worry first, in miniature</b><span>A test app that set 2,297 alarms</span></a></li>
+    <li><a href="/en/ai.html#fail"><b>Write down what failure looks like first</b><span>Why the calculations came before the screens</span></a></li>
+    <li><a href="/en/ai.html#review"><b>Give the review to a new chat</b><span>Eight problems the AI that wrote it had missed</span></a></li>
+    <li><a href="/en/ai.html#unsure"><b>If unsure, ask instead of filling it in</b><span>Reading a photo: names 100%, positions 73%</span></a></li>
+    <li><a href="/en/ai.html#proof"><b>When it says “done”, ask for proof</b><span>Why a ringing alarm was not logged as a success</span></a></li>
+    <li><a href="/en/ai.html#cost"><b>What it cost</b><span>AI subscription and Apple developer fee</span></a></li>
+  </ul>
+</section>
+<footer class="wrap"><p>Send questions, or ideas for an app you would like, in the <a href="https://www.youtube.com/@교대근무개발실">YouTube comments</a>.</p>
+  <p>This site does not collect names, contact details or locations. It only counts map downloads.</p></footer>
+</body></html>

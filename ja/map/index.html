@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><base href="/map/"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>清州3Dさんぽ | 交代勤務開発室</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/ja/map/"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/map/"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/map/"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/map/"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/map/"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/map/"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/map/"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/map/"><!--/alt-->
+<meta name="description" content="市役所前から出発し、韓国・清州市の全域を歩いたり飛んだりできる3Dマップ">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0c1226" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../img/banjang-icon.png"><link rel="apple-touch-icon" href="../img/banjang-touch.png"><meta name="apple-mobile-web-app-title" content="清州3Dさんぽ"><meta name="application-name" content="清州3Dさんぽ"><link rel="stylesheet" href="../style.css"><script src="../view.js"></script>
+<style>
+body{min-height:100dvh}
+.gate{padding-bottom:64px}.gate img.pic{border-radius:24px;margin-top:16px}
+.gate h2{font-size:1.41rem;margin-top:64px}.gate h1+h2{margin-top:24px}.stills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 14px;margin-top:14px}.stills figure{margin:0}.stills img{border-radius:12px}.stills figcaption{margin-top:8px;font-size:.88rem;color:var(--soft)}.src{font-size:.88rem;margin-top:10px}.why{max-width:42em;margin-top:22px}
+.gate .two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 56px;margin-top:22px;align-items:start}
+.gate .btn{margin-top:22px;min-width:220px}.gate li+li{margin-top:4px}.gate ul{padding-left:1.2em;margin-top:18px}
+#msg{margin-top:12px;min-height:1.7em;font-weight:700}
+#stage{position:fixed;inset:0;background:#9db9d6;display:none;overscroll-behavior:none;touch-action:none}
+#stage.on{display:block}#canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+#out{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));background:rgba(20,36,75,.8);color:#fff;border-radius:8px;padding:9px 14px;font-size:14px;text-decoration:none}
+#turn{position:absolute;inset:0;display:none;place-content:center;text-align:center;background:#14244b;color:#fff;padding:30px;font-size:1.15em}
+@media(max-width:999px){.stills{grid-template-columns:1fr 1fr}}
+@media(max-width:699px){.gate .two{grid-template-columns:1fr}.stills{gap:14px 10px}}
+@media(orientation:portrait) and (pointer:coarse){#stage.on #turn{display:grid}}
+</style>
+<script src="../config.js"></script>
+</head>
+<body>
+<div id="gate">
+<a class="skip" href="/ja/map/#main">本文へ移動</a>
+<header class="top"><div class="row"><a class="name" href="/ja/">交代勤務開発室</a><div class="util"><!--lang--><details class="pop lang"><summary>日本語</summary><div><a href="/map/" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/map/" data-lang="en" lang="en" hreflang="en">English</a><a href="/es/map/" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/map/" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/map/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/map/" data-lang="ja" lang="ja" hreflang="ja" aria-current=true>日本語</a></div></details><!--/lang--></div></div>
+  <nav aria-label="メニュー"><a href="/ja/#made">アプリとゲーム</a><a href="/ja/ai.html">AIの使い方</a><a href="/ja/play/">ゲームで遊ぶ</a><a href="/ja/map/" aria-current="page">3Dマップ</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a></nav></header>
+<div class="wrap gate" id="main">
+  <p class="crumb"><a href="/ja/">交代勤務開発室</a><span aria-current="page">3Dマップ</span></p>
+  <h1>清州3Dさんぽ</h1>
+  <h2>制作中のアプリ「町内さんぽ」</h2>
+  <div class="stills"><figure><img src="../img/app-1.webp" width="1200" height="554" loading="lazy" alt="空から見た清州市街、アプリ試験版の場面"><figcaption>空から見た清州市街</figcaption></figure><figure><img src="../img/app-2.webp" width="1200" height="554" loading="lazy" alt="上党山城の控南門、アプリ試験版の場面"><figcaption>上党山城の控南門</figcaption></figure><figure><img src="../img/app-3.webp" width="1200" height="554" loading="lazy" alt="龍頭寺址の鉄幢竿、アプリ試験版の場面"><figcaption>龍頭寺址の鉄幢竿</figcaption></figure><figure><img src="../img/app-4.webp" width="1200" height="554" loading="lazy" alt="無心川、アプリ試験版の場面"><figcaption>無心川</figcaption></figure><figure><img src="../img/app-5.webp" width="1200" height="554" loading="lazy" alt="市街の交差点、アプリ試験版の場面"><figcaption>市街の交差点</figcaption></figure><figure><img src="../img/app-6.webp" width="1200" height="554" loading="lazy" alt="中央公園、アプリ試験版の場面"><figcaption>中央公園</figcaption></figure></div>
+  <p class="src">道と建物： <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap協力者（ODbL）</a></p>
+  <p class="why">上の場面は制作中のアプリの試験版です。アプリも下のウェブマップも、道と川は公開データのOpenStreetMapをもとに作りました。データに建物がない所には道に沿って架空の家を建て、アプリには上党山城などの史跡の模型も入れました。そのため、建物の多くは実際と位置や形が異なります。一部の施設も実際と違う形で表しています。</p>
+  <h2>ウェブで歩けるマップ</h2>
+  <img class="pic" src="../img/map.webp" width="1400" height="860" alt="上党路の上空から見下ろした清州市街の3Dマップ">
+  <div class="two"><div>
+    <p>清州市役所前の上党路から出発します。歩くことも飛ぶこともできます。マップの中の文字は韓国語です。</p>
+    <button class="btn main" id="go" type="button">マップをダウンロード</button><p id="msg" role="status"></p>
+    <div class="bar" id="pbar" hidden><i></i></div>
+    <ul><li>スマートフォン：横向きにしてください。左側をスライドすると歩き、右側をスライドすると見回します。</li><li>パソコン：W A S Dで歩き、マウスでドラッグして見回します。Fを押すと飛びます。</li><li>道と建物の位置は地図データに基づきます。データにない家や店は推定で補ったので、実際とは異なります。</li></ul></div>
+  <div class="meter"><p><b data-n></b><span data-max></span></p><div class="bar"><i></i></div>
+    <small>GitHubが勧める上限は月100GBです。1回のダウンロードで約 <span data-mb></span>MBを使うので、そのたびに1を足します。一度ダウンロードしたマップは端末に残り、次に開くときは通信も加算もありません。毎月1日に0から数え直します。</small></div></div>
+  <p class="lead" style="font-size:.85rem;margin-top:40px">道と建物： <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap協力者（ODbL）</a>。土地の高さ：SRTM data courtesy of the U.S. Geological Survey。天気： <a href="https://open-meteo.com/">Open-Meteo.com</a>(<a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC BY 4.0</a>). <a href="/ja/map/license.html">地図データと著作権表示</a></p>
+</div></div>
+<div id="stage"><canvas id="canvas" tabindex="0">このブラウザでは3Dマップを開けません。</canvas><a id="out" href="/ja/map/">終了</a><div id="turn"><p>スマートフォンを横向きにしてください。</p></div></div>
+<script src="g/index.js"></script>
+<script type="module">
+import { count, meter } from "../site.js";
+const C = window.SITE, $ = (q) => document.querySelector(q), go = $("#go"), msg = $("#msg"), KEY = "map-" + C.ver;
+const FILES = { "index.wasm": "application/wasm", "index.pck": "application/octet-stream" }, url = (f) => `g/${f}.gz?v=${C.ver}`;
+const store = "caches" in window ? caches : null, bar = (k) => { $("#pbar").hidden = false; $("#pbar i").style.width = k * 100 + "%"; };
+const kept = async () => { try { const c = await store.open(KEY); return (await Promise.all(Object.keys(FILES).map((f) => c.match(url(f))))).every(Boolean); } catch { return false; } };
+const ready = kept(); ready.then((y) => { if (y) go.textContent = "マップを開く"; });
+let done = 0;
+async function take(f) {
+  let c = null; try { c = await store.open(KEY); } catch {}
+  const hit = await c?.match(url(f)); if (hit) return hit.blob();
+  const r = await fetch(url(f)); if (!r.ok) throw new Error("net");
+  const parts = [], rd = r.body.getReader(); for (;;) { const { done: end, value } = await rd.read(); if (end) break; parts.push(value); done += value.length; bar(Math.min(1, done / C.bytes)); msg.textContent = `ダウンロード中 ${(done / 1e6).toFixed(0)}MB / ${(C.bytes / 1e6).toFixed(0)}MB`; }
+  const b = new Blob(parts); try { await c?.put(url(f), new Response(b)); } catch {} return b;
+}
+async function open() {
+  go.disabled = true;
+  try {
+    if (!("DecompressionStream" in window) || Engine.getMissingFeatures({ threads: false }).length) { msg.textContent = "このブラウザでは開けません。ブラウザを最新版にしてから、もう一度開いてください。"; return; }
+    if (!(await ready)) {
+      msg.textContent = "今月の回数を確認しています。"; let n = null; try { n = await count(); } catch {}
+      if (n != null && n >= meter(n)) { msg.textContent = "今月の上限に達しました。来月1日からまたダウンロードできます。"; return; }
+      count("POST").then(meter, () => {});
+      try { for (const k of await store.keys()) if (k.startsWith("map-") && k !== KEY) await store.delete(k); } catch {}
+    }
+    const got = {}; for (const f in FILES) got[f] = await take(f);
+    msg.textContent = "清州を作っています。10秒ほどかかることがあります。"; await new Promise((r) => setTimeout(r, 60));
+    const real = window.fetch; window.fetch = (u, o) => { const f = Object.keys(FILES).find((k) => String(u.url ?? u).split("?")[0].endsWith(k)); if (!f || !got[f]) return real(u, o); const b = got[f]; delete got[f]; return Promise.resolve(new Response(b.stream().pipeThrough(new DecompressionStream("gzip")), { headers: { "Content-Type": FILES[f] } })); };
+    window.mapReady = () => { document.body.dataset.ready = Math.round(performance.now()); };
+    $("#stage").classList.add("on"); document.body.style.overflow = "hidden";
+    await new Engine({ executable: "g/index", mainPack: "g/index.pck", canvas: $("#canvas"), canvasResizePolicy: 2, focusCanvas: true, experimentalVK: true, args: [], fileSizes: C.raw }).startGame();
+    window.fetch = real; $("#gate").hidden = true;
+  } catch (e) { console.error(e); $("#stage").classList.remove("on"); document.body.style.overflow = ""; msg.textContent = e.message === "net" || e instanceof TypeError ? "ダウンロードが途中で切れました。通信環境を確認して、もう一度押してください。" : "マップを開けませんでした。ページを再読み込みして、もう一度押してください。"; go.disabled = false; }
+}
+go.onclick = open;
+</script>
+</body></html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><base href="/play/"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Games to play in the browser | Shift Worker Dev Lab</title>
+<!--alt--><link rel="canonical" href="https://shiftdev-lab.github.io/en/play/"><link rel="alternate" hreflang="ko" href="https://shiftdev-lab.github.io/play/"><link rel="alternate" hreflang="en" href="https://shiftdev-lab.github.io/en/play/"><link rel="alternate" hreflang="es" href="https://shiftdev-lab.github.io/es/play/"><link rel="alternate" hreflang="ru" href="https://shiftdev-lab.github.io/ru/play/"><link rel="alternate" hreflang="zh-Hans" href="https://shiftdev-lab.github.io/zh/play/"><link rel="alternate" hreflang="ja" href="https://shiftdev-lab.github.io/ja/play/"><link rel="alternate" hreflang="x-default" href="https://shiftdev-lab.github.io/en/play/"><!--/alt-->
+<meta name="description" content="Four games from Shift Worker Dev Lab that run in the browser, with nothing to install">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0c1226" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="../img/banjang-icon.png"><link rel="apple-touch-icon" href="../img/banjang-touch.png"><link rel="stylesheet" href="../style.css"><script src="../view.js"></script>
+<style>
+.gate{padding-bottom:64px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:40px}
+.games article{background:var(--panel);border-radius:24px;padding:30px;display:flex;flex-direction:column;align-items:flex-start;max-width:none}
+.games img{width:72px;border-radius:16px}.games h2{font-size:1.41rem;margin-top:16px}.games p{margin-top:10px}.games small{color:var(--soft);display:block;margin:12px 0 20px;font-size:.88rem;line-height:1.6}
+.games .btn{margin-top:auto;width:100%}
+.note{margin-top:36px;padding-left:1.2em;max-width:44em}.note li+li{margin-top:6px}.src{font-size:.88rem;margin-top:32px;max-width:52em;color:var(--soft)}
+#stage{position:fixed;inset:0;background:#0f1830;display:none;flex-direction:column;align-items:center;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#stage.on{display:flex}#bar{width:min(100%,480px);display:flex;justify-content:space-between;align-items:center;height:44px;padding:0 6px;flex:none}
+#out{color:#fff;font-size:15px;text-decoration:none;padding:10px}#name{color:#b9c7e4;font-size:14px;padding:10px}
+#frame{flex:1;min-height:0;width:min(100%,480px);max-height:1040px;position:relative;background:#14244b;overflow:hidden}
+#canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:30px;background:#14244b;color:#fff}
+#load[hidden]{display:none}#load img{width:96px;border-radius:22px}#load .bar{width:min(260px,100%);background:#2a3b69}
+@media(min-width:1000px){#stage{justify-content:center}}
+/* landscape games: use the full width; hint to rotate on a phone held upright */
+.wide #bar{width:100%}.wide #frame{flex:none;width:min(100%,960px,(100dvh - 44px)*16/9);aspect-ratio:16/9;max-height:none}#turn{display:none;color:#b9c7e4;padding:18px;text-align:center}
+@media(orientation:portrait){.wide{justify-content:center}.wide #bar{position:absolute;top:env(safe-area-inset-top)}}
+@media(orientation:portrait) and (max-width:699px){.wide #turn{display:block}}
+@media(orientation:landscape) and (max-height:500px){#stage.wide{flex-direction:row;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}.wide #bar{width:auto;height:auto;align-self:flex-start;max-width:84px;padding:0}.wide #name{display:none}.wide #frame{flex:1;aspect-ratio:auto;width:auto;height:100dvh}}
+@media(max-width:999px){.games{grid-template-columns:1fr}.games article{display:grid;grid-template-columns:auto 1fr;gap:0 20px}.games img{grid-row:1/3}.games h2{margin-top:0}.games small,.games .btn{grid-column:1/3}}
+@media(max-width:699px){.games img{width:68px;grid-row:1;border-radius:16px}.games h2{align-self:center}.games p{grid-column:1/3}}
+</style>
+</head>
+<body>
+<div id="gate">
+<a class="skip" href="/en/play/#main">Skip to main content</a>
+<header class="top"><div class="row"><a class="name" href="/en/">Shift Worker Dev Lab</a><div class="util"><!--lang--><details class="pop lang"><summary>English</summary><div><a href="/play/" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/play/" data-lang="en" lang="en" hreflang="en" aria-current=true>English</a><a href="/es/play/" data-lang="es" lang="es" hreflang="es">Español</a><a href="/ru/play/" data-lang="ru" lang="ru" hreflang="ru">Русский</a><a href="/zh/play/" data-lang="zh" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="/ja/play/" data-lang="ja" lang="ja" hreflang="ja">日本語</a></div></details><!--/lang--></div></div>
+  <nav aria-label="Menu"><a href="/en/#made">Apps and games</a><a href="/en/ai.html">Using AI</a><a href="/en/play/" aria-current="page">Play games</a><a href="/en/map/">3D map</a><a href="https://www.youtube.com/@교대근무개발실">YouTube</a></nav></header>
+<div class="wrap gate" id="main">
+  <p class="crumb"><a href="/en/">Shift Worker Dev Lab</a><span aria-current="page">Play games</span></p>
+  <h1>Games to play in the browser</h1>
+  <p class="lead">Play my four latest games right here, with nothing to install. They are test versions and still being polished.</p>
+  <div class="games">
+    <article><img src="../img/rugs-icon.webp" width="136" height="136" alt=""><h2>Rugs Then Dark</h2><p>The baby is asleep. Lay rugs to make a quiet path, turn off the light, then walk out from memory.</p><small>216 levels. In English and Korean.</small><a class="btn" href="/en/play/#rugs">Start</a></article>
+    <article><img src="../img/tidy-icon.webp" width="136" height="136" alt=""><h2>Leave the Window Empty</h2><p>A deduction puzzle: read the clues and put things like an umbrella, a potted plant and a clock where they belong.</p><small>200 levels plus practice. In English and Korean.</small><a class="btn" href="/en/play/#tidy">Start</a></article>
+    <article><img src="../img/play-icon.webp" width="136" height="136" alt=""><h2>Seed Playground</h2><p>Twelve short games gathered in a garden, such as stacking a tower, keeping the beat and tuho, a Korean arrow-throwing game.</p><small>The friends feature is only in the app. In Korean only.</small><a class="btn" href="/en/play/#garden">Start</a></article>
+    <article><img src="../img/promise-icon.webp" width="136" height="136" alt=""><h2>Promise of the Seed (demo)</h2><p>A pixel-art adventure where you walk through Bible stories, starting in the garden of Eden, and solve puzzles.</p><small>The prologue to chapter 3, Noah’s ark, out of 120 chapters. In English, Korean and Russian.</small><a class="btn" href="/en/play/#seed">Start</a></article>
+  </div>
+  <ul class="note"><li>The first time, 8–14 MB is downloaded. It is kept on your device and reused.</li><li>Progress is saved only in this browser. Clearing your browsing data may erase it.</li><li>Sound starts after your first tap. If there is no sound on an iPhone, try turning off Silent Mode.</li></ul>
+  <p class="src">Made with Godot Engine (<a href="license/godot-license.txt">Full MIT license</a>, <a href="license/godot-copyright.txt">notices for other software included</a>). Fonts: Noto Sans KR (<a href="license/noto-sans-kr-ofl.txt">© Adobe, SIL OFL 1.1</a>) and Galmuri (<a href="license/galmuri-ofl.txt">© Lee Minseo, SIL OFL 1.1</a>), NeoDunggeunmo (<a href="license/neodgm-ofl.txt">© Eunbin Jeong, SIL OFL 1.1</a>), reduced to the characters used. Files are unpacked with <a href="license/brotli-dec-wasm.txt">brotli-dec-wasm (MIT)</a>.</p>
+</div></div>
+<div id="stage"><div id="bar"><a id="out" href="/en/play/">‹ All games</a><span id="name"></span></div><div id="frame"><canvas id="canvas" tabindex="0">This browser cannot open the game.</canvas>
+  <div id="load"><img id="pic" alt=""><p id="msg" role="status"></p><div class="bar" id="pbar"><i></i></div><button class="btn" id="again" type="button" hidden>Try again</button></div></div><p id="turn">Turn your phone sideways for a bigger view.</p></div>
+<script src="games.js"></script><script src="g/index.js"></script>
+<script type="module">
+import "../site.js";
+let G = window.GAMES; const $ = (q) => document.querySelector(q), msg = $("#msg"), KEY = "play-1", cv = $("#canvas"), IDS = ["rugs", "tidy", "garden", "seed"], WIDE = ["seed"];
+const store = "caches" in window ? caches : null, mb = (n) => (n / 1e6).toFixed(0);
+// 가로 게임은 640×360을 정수배로 키워 그리므로, 화면에 가장 가까운 정수배로 그린 뒤 맞춰 보인다.
+const size = () => { const r = $("#frame").getBoundingClientRect(), d = devicePixelRatio || 1, u = Math.min(r.width / 640, r.height / 360), k = $("#stage").classList.contains("wide") ? Math.max(1, Math.round(u * d)) / u : Math.min(d, 2), w = Math.ceil(r.width * k - .01), h = Math.ceil(r.height * k - .01); if (w && h && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; } };
+// 저장하는 곳을 게임마다 따로 둔다. 한곳에 두면 두 게임을 함께 열었을 때 기록이 서로 지워진다(persistentPaths).
+let busy = false;
+// 받은 파일은 판 번호가 같으면 다시 받지 않는다. 옛 판은 지운다.
+async function take(file, i, step) {
+  const url = `g/${file}?v=${i.v}`; let c = null; try { c = await store.open(KEY); } catch {}
+  const hit = await c?.match(url); if (hit) { const b = await hit.blob(); if (b.size === i.size) { step(i.size); return b; } }
+  const r = await fetch(url); if (!r.ok) throw new Error("net");
+  const parts = [], rd = r.body.getReader(); for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); step(value.length); }
+  const b = new Blob(parts); if (b.size !== i.size) throw new Error("net");
+  try { for (const k of await c.keys()) if (new URL(k.url).pathname.includes("/" + file.replace(/\.\w+$/, "."))) await c.delete(k); await c.put(url, new Response(b)); } catch {} return b;
+}
+// 엔진은 브로틀리로 줄여 둔다(gzip보다 3MB 작다). 브라우저가 스스로 풀지 못할 수 있어 푸는 프로그램을 함께 받는다.
+async function unbr(blob) {
+  const { default: init, BrotliDecStream } = await import("./g/brotli.js"); await init({ module_or_path: new URL("g/brotli.wasm", document.baseURI) });
+  const dec = new BrotliDecStream(), OUT = 1 << 20;
+  return blob.stream().pipeThrough(new TransformStream({
+    transform(buf, c) { for (;;) { const r = dec.dec(buf, OUT), code = r.code, used = r.input_offset, out = r.buf; r.free(); if (out.length) c.enqueue(out); buf = buf.subarray(used); if (code !== 3) { this.end = code === 1; return; } } },
+    flush(c) { dec.free(); if (!this.end) c.error(new Error("br")); } }));
+}
+async function play(id) {
+  if (busy) return; busy = true;
+  const card = $(`[href$="#${id}"]`).closest("article"), title = card.querySelector("h2").textContent;
+  $("#name").textContent = title; $("#pic").src = card.querySelector("img").src; $("#again").hidden = true; $("#load").hidden = false; $("#pbar").hidden = false;
+  $("#stage").classList.toggle("wide", WIDE.includes(id)); $("#stage").classList.add("on"); document.body.style.overflow = "hidden"; size();
+  try {
+    if (!("DecompressionStream" in window) || Engine.getMissingFeatures({ threads: false }).length) { msg.textContent = "This browser cannot open the map. Update your browser and try again."; $("#pbar").hidden = true; return; }
+    // 브라우저가 기억해 둔 옛 목록으로 새 판을 받으면 크기가 달라 열리지 않는다. 열 때마다 목록을 새로 확인한다.
+    try { G = JSON.parse((await (await fetch("games.js", { cache: "no-cache" })).text()).match(/GAMES = (.*);/)[1]); } catch {}
+    const all = G.engine.size + G[id].size; let got = 0;
+    const step = (n) => { got += n; $("#pbar i").style.width = got / all * 100 + "%"; if (busy) msg.textContent = `Downloading ${mb(got)} MB / ${mb(all)} MB`; };
+    const [wasm, pck] = await Promise.all([take("index.wasm.br", G.engine, step), take(id + ".pck.gz", G[id], step)]);
+    msg.textContent = "Opening the game."; await new Promise((r) => setTimeout(r, 60));
+    const files = { "g/index.wasm": [wasm, "application/wasm"], [`g/${id}.pck`]: [pck, "application/octet-stream"] }, real = window.fetch;
+    window.fetch = (u, o) => { const p = String(u.url ?? u).split("?")[0], f = Object.keys(files).find((k) => p.endsWith(k)); if (!f) return real(u, o); return (f.endsWith(".wasm") ? unbr(files[f][0]) : Promise.resolve(files[f][0].stream().pipeThrough(new DecompressionStream("gzip")))).then((s) => new Response(s, { headers: { "Content-Type": files[f][1] } })); };
+    const lang = document.documentElement.lang === "ko" ? "ko" : id === "seed" && document.documentElement.lang === "ru" ? "ru" : "en";
+    await new Engine({ executable: "g/index", mainPack: `g/${id}.pck`, canvas: cv, canvasResizePolicy: 0, focusCanvas: true, args: ["--language", lang], persistentPaths: ["/userfs/godot/app_userdata/" + G[id].name], fileSizes: { "g/index.wasm": G.engine.raw, [`g/${id}.pck`]: G[id].raw } }).startGame();
+    window.fetch = real; document.title = title; new ResizeObserver(size).observe($("#frame")); size();
+    $("#load").hidden = true; $("#gate").hidden = true; document.body.dataset.ready = id;
+  } catch (e) {
+    console.error(e); $("#pbar").hidden = true; $("#again").hidden = false; busy = false;
+    msg.textContent = e.message === "net" || e instanceof TypeError ? "The download stopped. Check your internet connection and press the button again." : "The game could not be opened. Please try again.";
+  }
+}
+$("#again").onclick = () => location.reload();
+const go = () => { const id = location.hash.slice(1); if (IDS.includes(id)) play(id); else if (busy) location.reload(); };
+addEventListener("hashchange", go); go();
+</script>
+</body></html>
